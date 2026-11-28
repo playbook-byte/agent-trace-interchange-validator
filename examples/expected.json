@@ -1,0 +1,7 @@
+{
+  "events": 2,
+  "official_export_adapters": 0,
+  "passed": true,
+  "profile": "local-trace-interchange-v1",
+  "round_trip_equal": true
+}

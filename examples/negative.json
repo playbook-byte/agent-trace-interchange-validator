@@ -1,0 +1,9 @@
+{
+  "events": [
+    {
+      "id": "a",
+      "parent_id": "missing",
+      "name": "tool.call"
+    }
+  ]
+}
