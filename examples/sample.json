@@ -1,0 +1,14 @@
+{
+  "events": [
+    {
+      "id": "root",
+      "parent_id": null,
+      "name": "agent.run"
+    },
+    {
+      "id": "child",
+      "parent_id": "root",
+      "name": "tool.call"
+    }
+  ]
+}
