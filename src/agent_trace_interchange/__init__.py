@@ -1,2 +1,3 @@
-"""Agent Trace Interchange Validator local fixture package."""
-__version__ = "0.1.0.dev1"
+"""Public package for agent-trace-interchange-validator; see core.evaluate for profile dispatch."""
+
+__version__ = "0.2.0.dev2"

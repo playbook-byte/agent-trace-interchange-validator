@@ -1,7 +1,8 @@
 """Validate a local metadata trace and round-trip a second local profile."""
 
 
-def evaluate(payload):
+def evaluate_legacy(payload):
+    """Preserve the original exact three-field metadata profile."""
     events = payload.get("events")
     if not isinstance(events, list) or not events:
         raise ValueError("nonempty events are required")
@@ -28,10 +29,27 @@ def evaluate(payload):
                 raise ValueError("trace parent cycle detected")
             seen.add(parent)
             parent = by_id[parent]["parent_id"]
-    spans = [{"span_id": event["id"], "parent_span_id": event["parent_id"],
-              "operation": event["name"]} for event in events]
-    restored = [{"id": span["span_id"], "parent_id": span["parent_span_id"],
-                 "name": span["operation"]} for span in spans]
-    return {"profile": "local-trace-interchange-v1", "passed": restored == events,
-            "events": len(events), "round_trip_equal": restored == events,
-            "official_export_adapters": 0}
+    spans = [
+        {"span_id": event["id"], "parent_span_id": event["parent_id"], "operation": event["name"]}
+        for event in events
+    ]
+    restored = [
+        {"id": span["span_id"], "parent_id": span["parent_span_id"], "name": span["operation"]}
+        for span in spans
+    ]
+    return {
+        "profile": "local-trace-interchange-v1",
+        "passed": restored == events,
+        "events": len(events),
+        "round_trip_equal": restored == events,
+        "official_export_adapters": 0,
+    }
+
+
+def evaluate(payload: dict) -> dict:
+    """Dispatch explicit canonical profiles; unversioned Day 1 remains strict."""
+    if "schema_version" in payload:
+        from .loss import evaluate_interchange
+
+        return evaluate_interchange(payload)
+    return evaluate_legacy(payload)

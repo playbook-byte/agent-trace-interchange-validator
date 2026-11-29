@@ -6,7 +6,7 @@ Check trace structure and preserve supported metadata across two local profiles.
 
 ## What works today
 
-Strict local event/span profiles, reference/cycle validation and loss-free supported-field round-trip CLI.
+Versioned canonical events with typed attributes, timestamps, provenance, supported-field registry and explicit conversion-loss reporting. The original strict metadata profiles remain supported.
 
 This development checkpoint provides a local input-to-report workflow, original fixtures, positive and negative regressions, package installation and CI. Python 3.10+ is required. The runtime uses the Python standard library.
 
@@ -118,7 +118,7 @@ Both interchange profiles are local metadata contracts. Official OTLP, Phoenix a
 | Day 4 | Thirty original traces with ordering, attributes, missing parents, cycles, unknown fields and sensitive content. Record actual field loss and latency. |
 | Day 5 | Cross-profile conversion/validation walkthrough, pinned compatibility matrix, benchmark results and clean-install release candidate. |
 
-The later rows describe planned work. Keep measured compatibility, security and performance tied to the exact code and fixtures used.
+Day 1 and Day 2 local profiles are implemented; Day 3 onward remains planned. Keep measured compatibility, security and performance tied to the exact code and fixtures used.
 
 ## Contributing and security
 
@@ -135,3 +135,46 @@ The entry source, examples and diagram were newly authored for this project. The
 ## License
 
 Apache-2.0. See [LICENSE](LICENSE).
+
+## Day 2 canonical trace model
+
+```bash
+agent-trace-interchange-validator --input examples/day2.json
+python -m pip install -r requirements-dev.txt
+python -m ruff format --check .
+python -m ruff check .
+PYTHONPATH=src python -m unittest discover -s tests -v
+```
+
+Select `schema_version: 2` with `events` and optional `target`. Every event requires
+`id`, `parent_id`, `name`, `timestamp_ns`, `attributes` and `provenance`. IDs are
+local bounded identifiers, not official OTLP identifiers. Timestamps are integer
+nanosecond points in one clock domain: booleans, negatives, overflow and a child
+preceding its parent are rejected. Reordered source records are accepted;
+missing parents and cycles are rejected. At most 2,000 events are supported.
+
+`model.FIELD_REGISTRY` and `ATTRIBUTE_REGISTRY` define supported fields and exact
+attribute types. Registered strings, nonnegative integers/numbers, booleans and
+string arrays are preserved; empty arrays retain their type. Booleans are not
+coerced into numbers. Provenance requires `source_profile` (`synthetic-v2` or
+`recorded-v2`) and `record_id`. No official provider/export profile is implied.
+
+`canonical-v2` retains all supported metadata. `legacy-spans-v1` deliberately
+projects to three metadata fields and emits one loss record for each omitted
+timestamp, provenance and nonempty attribute map. Unsupported event fields and
+attribute names are explicitly reported by source index without echoing unknown
+dynamic keys or values. Invalid types in a registered field are input errors,
+not silent coercions or losses.
+
+The report contains `converted`, `losses`, `loss_count`, `round_trip_equal` and
+the supported registries. Equality covers the supported canonical model; any
+recorded loss still makes `passed: false` and returns exit 1. Unsupported targets
+or malformed canonical events return 2. The original fixture retains two events
+with zero loss; the legacy projection records six losses. See
+[expected output](examples/day2.expected.json).
+
+Converted supported attributes and operation names retain their values. This
+is a local conversion tool, not a general trace-redaction service. Do not publish
+private trace output. Unknown-field diagnostic masking does not anonymize the
+rest of a trace. CLI JSON is capped at 2 MiB. Official OTLP/Phoenix/Langfuse adapters
+and cross-clock timestamp reconciliation remain unsupported.
