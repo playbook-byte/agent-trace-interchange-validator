@@ -108,7 +108,7 @@ The CI matrix runs Python 3.10 and 3.12, the regression suite, source example an
 
 ## Supported scope and next milestones
 
-Both interchange profiles are local metadata contracts. Official OTLP, Phoenix and Langfuse export compatibility and general payload redaction require later adapters.
+The original two interchange profiles are local metadata contracts. Day 3 adds recorded OpenTelemetry SDK console and protobuf-JSON export subsets. OTLP/HTTP JSON wire format, Phoenix, Langfuse and general payload redaction remain unsupported.
 
 | Milestone | Declared scope |
 | --- | --- |
@@ -118,7 +118,7 @@ Both interchange profiles are local metadata contracts. Official OTLP, Phoenix a
 | Day 4 | Thirty original traces with ordering, attributes, missing parents, cycles, unknown fields and sensitive content. Record actual field loss and latency. |
 | Day 5 | Cross-profile conversion/validation walkthrough, pinned compatibility matrix, benchmark results and clean-install release candidate. |
 
-Day 1 and Day 2 local profiles are implemented; Day 3 onward remains planned. Keep measured compatibility, security and performance tied to the exact code and fixtures used.
+Days 1–3 are implemented within the pinned profiles documented below. Days 4–5 remain planned. Keep measured compatibility, security and performance tied to the exact code and fixtures used.
 
 ## Contributing and security
 
