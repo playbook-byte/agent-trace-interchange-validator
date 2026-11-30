@@ -1,0 +1,14 @@
+{
+  "capture_dependencies": {
+    "opentelemetry-exporter-otlp-proto-common": "1.27.0",
+    "opentelemetry-proto": "1.27.0",
+    "opentelemetry-sdk": "1.27.0",
+    "protobuf": "4.25.9"
+  },
+  "fixtures": {
+    "day3-console.json": "7d21fb9e8f40463f4e9c2b2ae7124ba727244cfb836cf619a8c528d41704b91b",
+    "day3-otlp.json": "b91da52f7ef2c1de39b536b4ad498f3d0288e8b66a0d0419d553f0f8e4a45b14"
+  },
+  "network_calls": 0,
+  "source": "actual local SDK exporters over original synthetic spans"
+}

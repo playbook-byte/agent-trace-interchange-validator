@@ -36,3 +36,7 @@ should explain the supported profile and security invariants in docstrings.
 Version 2 dispatch is explicit; preserve unversioned Day 1 compatibility.
 Input JSON is limited to 2 MiB and malformed/over-deep inputs retain exit code 2.
 Keep live integrations out of offline profiles. Do not publish .planning or local receipts.
+
+## Day 3 exporters
+
+Maintain exact capture pins, fixture hashes, base64-versus-hex distinctions, integer timestamps and typed attributes. Preserve losses and unknown metadata explicitly. Capture dependencies are development-only. Do not claim the entire OTel format or upstream endorsement.

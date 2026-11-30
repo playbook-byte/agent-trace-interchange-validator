@@ -26,8 +26,16 @@ jobs:
           python -m unittest discover -s tests -v
           python -m agent_trace_interchange --input examples/sample.json
           python -m agent_trace_interchange --input examples/day2.json
+          python -m agent_trace_interchange --input examples/day3-console.json
+          python -m agent_trace_interchange --input examples/day3-otlp.json
       - name: Verify installed command
         run: |
           python -m pip install .
           cd "${{ runner.temp }}"
           agent-trace-interchange-validator --input "${{ github.workspace }}/examples/sample.json"
+
+      - name: Reproduce actual SDK exporter recordings
+        run: |
+          python -m pip install -r tools/requirements-otel.txt
+          python tools/capture_otel.py
+          git diff --exit-code -- examples/day3-console.json examples/day3-otlp.json examples/capture-provenance.json

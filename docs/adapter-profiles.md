@@ -1,0 +1,18 @@
+# Day 3 recorded OpenTelemetry exporter profiles
+
+Two locally captured exports use actual OpenTelemetry Python SDK **1.27.0** over fixed original synthetic ReadableSpan objects: a root and a child, scalar/array attributes, resource metadata and status. No production telemetry or network service is involved. `tools/capture_otel.py` calls ConsoleSpanExporter.export and encode_spans, then protobuf MessageToDict. `examples/capture-provenance.json` records dependency versions and fixture SHA-256s. Install tools/requirements-otel.txt separately to reproduce exact recordings.
+
+## Pins and representations
+
+- `otel-python-console-1.27.0-v1`: parsed ConsoleSpanExporter span JSON objects. Hex IDs have 0x prefixes; UTC ISO timestamps expose microsecond precision. Scope and flags are absent in this exporter and are represented as null (unknown), not fabricated. [SDK span serialization v1.27.0](https://github.com/open-telemetry/opentelemetry-python/blob/v1.27.0/opentelemetry-sdk/src/opentelemetry/sdk/trace/__init__.py), [console exporter](https://github.com/open-telemetry/opentelemetry-python/blob/v1.27.0/opentelemetry-sdk/src/opentelemetry/sdk/trace/export/__init__.py).
+- `otel-python-otlp-protobuf-json-1.27.0-v1`: MessageToDict of SDK encode_spans. Protobuf JSON encodes bytes IDs as **base64** and 64-bit integers as decimal strings. This is not OTLP/HTTP JSON wire format, which uses hex identifiers. Scope, resource/schema URLs, flags and trace state are retained. [Pinned encoder](https://github.com/open-telemetry/opentelemetry-python/blob/v1.27.0/exporter/opentelemetry-exporter-otlp-proto-common/src/opentelemetry/exporter/otlp/proto/common/_internal/trace_encoder/__init__.py), [OTLP JSON encoding distinctions](https://opentelemetry.io/docs/specs/otlp/#json-protobuf-encoding).
+
+Both convert to a richer span view alongside unchanged v1/v2 point-event profiles. Composite trace/span identity prevents cross-trace collisions. Closed parent graphs reject missing parents/cycles; same-clock child starts cannot precede parents. End precedes start is invalid; children may outlive parents. Cross-clock reconciliation and open sampled traces are unsupported. Nanoseconds use integer arithmetic. Attribute values remain typed finite scalars or homogeneous scalar arrays; arbitrary keys are supported, so redact sensitive telemetry before publication.
+
+## Loss and pass semantics
+
+Unknown fields produce masked ordinal loss receipts; nonempty events/links and upstream dropped-data counters are explicit losses. Original recordings remain the source of omitted content. A lossy conversion returns exit 1 even when supported span fields are valid. Invalid types/IDs/enums/order/duplicate attributes return exit 2. Empty event/link arrays carry no event content and are accepted. No claim covers the full OTel specification or upstream endorsement; `official_export_adapters: 2` counts supported recorded formats, not certified integrations.
+
+`round_trip_equal` checks the normalized span view through finite JSON serialization. It does not promise byte-identical reproduction of the original export or restore metadata the console exporter omitted. Cross-export tests independently compare common span fields, preserving booleans, integers and timestamps. Inputs are bounded to 2 MiB, 2,000 spans, depth 32 and 100,000 JSON nodes. Day 4 expands the trace corpus and benchmarks.
+
+Run `agent-trace-interchange-validator --input examples/day3-console.json` and `examples/day3-otlp.json`. Capture regeneration must leave both fixture hashes unchanged. Runtime adapters are standard-library only; capture dependencies are development-only.

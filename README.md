@@ -178,3 +178,7 @@ is a local conversion tool, not a general trace-redaction service. Do not publis
 private trace output. Unknown-field diagnostic masking does not anonymize the
 rest of a trace. CLI JSON is capped at 2 MiB. Official OTLP/Phoenix/Langfuse adapters
 and cross-clock timestamp reconciliation remain unsupported.
+
+## Day 3 — actual recorded SDK exports
+
+Two pinned OpenTelemetry SDK 1.27.0 exporter recordings now normalize through the CLI. Run `agent-trace-interchange-validator --input examples/day3-console.json` or `examples/day3-otlp.json`. Read [encoding distinctions, provenance and field-loss limits](docs/adapter-profiles.md); protobuf JSON is not OTLP/HTTP JSON.

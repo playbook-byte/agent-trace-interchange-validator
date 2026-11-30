@@ -1,0 +1,64 @@
+{
+  "adapter_profile": "otel-python-console-1.27.0-v1",
+  "recording": [
+    {
+      "attributes": {
+        "agent.step": 0,
+        "success": true
+      },
+      "context": {
+        "span_id": "0x0000000000000001",
+        "trace_id": "0x1234567890abcdef1234567890abcdef",
+        "trace_state": "[]"
+      },
+      "end_time": "2023-11-14T22:13:20.002000Z",
+      "events": [],
+      "kind": "SpanKind.INTERNAL",
+      "links": [],
+      "name": "agent.run",
+      "parent_id": null,
+      "resource": {
+        "attributes": {
+          "service.name": "synthetic-agent"
+        },
+        "schema_url": ""
+      },
+      "start_time": "2023-11-14T22:13:20.000000Z",
+      "status": {
+        "status_code": "OK"
+      }
+    },
+    {
+      "attributes": {
+        "tags": [
+          "offline",
+          "synthetic"
+        ],
+        "tool.name": "lookup"
+      },
+      "context": {
+        "span_id": "0x0000000000000002",
+        "trace_id": "0x1234567890abcdef1234567890abcdef",
+        "trace_state": "[]"
+      },
+      "end_time": "2023-11-14T22:13:20.001000Z",
+      "events": [],
+      "kind": "SpanKind.CLIENT",
+      "links": [],
+      "name": "tool.lookup",
+      "parent_id": "0x0000000000000001",
+      "resource": {
+        "attributes": {
+          "service.name": "synthetic-agent"
+        },
+        "schema_url": ""
+      },
+      "start_time": "2023-11-14T22:13:20.000500Z",
+      "status": {
+        "description": "synthetic timeout",
+        "status_code": "ERROR"
+      }
+    }
+  ],
+  "schema_version": 2
+}

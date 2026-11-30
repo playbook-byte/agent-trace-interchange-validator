@@ -48,6 +48,10 @@ def evaluate_legacy(payload):
 
 def evaluate(payload: dict) -> dict:
     """Dispatch explicit canonical profiles; unversioned Day 1 remains strict."""
+    if "adapter_profile" in payload:
+        from .adapters import evaluate_export
+
+        return evaluate_export(payload)
     if "schema_version" in payload:
         from .loss import evaluate_interchange
 

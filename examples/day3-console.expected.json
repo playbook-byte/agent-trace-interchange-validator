@@ -1,0 +1,69 @@
+{
+  "adapter_profile": "otel-python-console-1.27.0-v1",
+  "compatibility_claim": "local recorded SDK subsets; no upstream endorsement",
+  "console_timestamp_resolution_ns": 1000,
+  "converted": [
+    {
+      "attributes": {
+        "agent.step": 0,
+        "success": true
+      },
+      "end_ns": 1700000000002000000,
+      "flags": null,
+      "id": "0000000000000001",
+      "kind": "INTERNAL",
+      "name": "agent.run",
+      "parent_id": null,
+      "provenance": {
+        "record_index": 0,
+        "source_profile": "otel-python-console-1.27.0-v1"
+      },
+      "resource": {
+        "service.name": "synthetic-agent"
+      },
+      "resource_schema_url": "",
+      "scope": null,
+      "start_ns": 1700000000000000000,
+      "status": "OK",
+      "status_message": "",
+      "trace_id": "1234567890abcdef1234567890abcdef",
+      "trace_state": "[]"
+    },
+    {
+      "attributes": {
+        "tags": [
+          "offline",
+          "synthetic"
+        ],
+        "tool.name": "lookup"
+      },
+      "end_ns": 1700000000001000000,
+      "flags": null,
+      "id": "0000000000000002",
+      "kind": "CLIENT",
+      "name": "tool.lookup",
+      "parent_id": "0000000000000001",
+      "provenance": {
+        "record_index": 1,
+        "source_profile": "otel-python-console-1.27.0-v1"
+      },
+      "resource": {
+        "service.name": "synthetic-agent"
+      },
+      "resource_schema_url": "",
+      "scope": null,
+      "start_ns": 1700000000000500000,
+      "status": "ERROR",
+      "status_message": "synthetic timeout",
+      "trace_id": "1234567890abcdef1234567890abcdef",
+      "trace_state": "[]"
+    }
+  ],
+  "events": 2,
+  "loss_count": 0,
+  "losses": [],
+  "official_export_adapters": 2,
+  "passed": true,
+  "profile": "recorded-sdk-span-interchange-v1",
+  "round_trip_equal": true
+}
