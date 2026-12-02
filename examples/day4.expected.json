@@ -257,7 +257,7 @@
       }
     ]
   },
-  "fixture_provenance": "original-labelled-synthetic",
+  "fixture_provenance": "caller-supplied-labelled-corpus",
   "live_provider_requests": 0,
   "matched_cases": 30,
   "mismatched_cases": 0,

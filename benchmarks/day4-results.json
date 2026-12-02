@@ -257,13 +257,13 @@
       }
     ]
   },
-  "fixture_provenance": "original-labelled-synthetic",
+  "fixture_provenance": "caller-supplied-labelled-corpus",
   "latency_ns": {
-    "max": 22308912,
+    "max": 24811404,
     "measurement": "single process per-case evaluator wall time; includes selected local file I/O",
-    "min": 58290,
-    "p50": 636039,
-    "p95": 12590793,
+    "min": 65512,
+    "p50": 497147,
+    "p95": 12388166,
     "samples": 30
   },
   "live_provider_requests": 0,
@@ -285,7 +285,7 @@
     {
       "category": "canonical_control",
       "checks_passed": true,
-      "elapsed_ns": 22308912,
+      "elapsed_ns": 24811404,
       "error_category": null,
       "expected_status": "pass",
       "id": "trace-01",
@@ -297,7 +297,7 @@
     {
       "category": "reordered_valid_graph",
       "checks_passed": true,
-      "elapsed_ns": 706392,
+      "elapsed_ns": 702561,
       "error_category": null,
       "expected_status": "pass",
       "id": "trace-02",
@@ -309,7 +309,7 @@
     {
       "category": "recorded_console",
       "checks_passed": true,
-      "elapsed_ns": 12590793,
+      "elapsed_ns": 12388166,
       "error_category": null,
       "expected_status": "pass",
       "id": "trace-03",
@@ -321,7 +321,7 @@
     {
       "category": "recorded_otlp",
       "checks_passed": true,
-      "elapsed_ns": 1706148,
+      "elapsed_ns": 1458736,
       "error_category": null,
       "expected_status": "pass",
       "id": "trace-04",
@@ -333,7 +333,7 @@
     {
       "category": "typed_integer_zero",
       "checks_passed": true,
-      "elapsed_ns": 789243,
+      "elapsed_ns": 463613,
       "error_category": null,
       "expected_status": "pass",
       "id": "trace-05",
@@ -345,7 +345,7 @@
     {
       "category": "typed_boolean_false",
       "checks_passed": true,
-      "elapsed_ns": 655624,
+      "elapsed_ns": 505070,
       "error_category": null,
       "expected_status": "pass",
       "id": "trace-06",
@@ -357,7 +357,7 @@
     {
       "category": "empty_array_preserved",
       "checks_passed": true,
-      "elapsed_ns": 676125,
+      "elapsed_ns": 532091,
       "error_category": null,
       "expected_status": "pass",
       "id": "trace-07",
@@ -369,7 +369,7 @@
     {
       "category": "sensitive_supported_attribute",
       "checks_passed": true,
-      "elapsed_ns": 670191,
+      "elapsed_ns": 403520,
       "error_category": null,
       "expected_status": "pass",
       "id": "trace-08",
@@ -381,7 +381,7 @@
     {
       "category": "empty_attributes",
       "checks_passed": true,
-      "elapsed_ns": 554487,
+      "elapsed_ns": 445625,
       "error_category": null,
       "expected_status": "pass",
       "id": "trace-09",
@@ -393,7 +393,7 @@
     {
       "category": "equal_parent_timestamp",
       "checks_passed": true,
-      "elapsed_ns": 636039,
+      "elapsed_ns": 606977,
       "error_category": null,
       "expected_status": "pass",
       "id": "trace-10",
@@ -405,7 +405,7 @@
     {
       "category": "unknown_attribute",
       "checks_passed": true,
-      "elapsed_ns": 638628,
+      "elapsed_ns": 626526,
       "error_category": null,
       "expected_status": "fail",
       "id": "trace-11",
@@ -417,7 +417,7 @@
     {
       "category": "unknown_attribute",
       "checks_passed": true,
-      "elapsed_ns": 635854,
+      "elapsed_ns": 501577,
       "error_category": null,
       "expected_status": "fail",
       "id": "trace-12",
@@ -429,7 +429,7 @@
     {
       "category": "unknown_attribute",
       "checks_passed": true,
-      "elapsed_ns": 630646,
+      "elapsed_ns": 640546,
       "error_category": null,
       "expected_status": "fail",
       "id": "trace-13",
@@ -441,7 +441,7 @@
     {
       "category": "legacy_projection_loss",
       "checks_passed": true,
-      "elapsed_ns": 354255,
+      "elapsed_ns": 370517,
       "error_category": null,
       "expected_status": "fail",
       "id": "trace-14",
@@ -453,7 +453,7 @@
     {
       "category": "unknown_event_field",
       "checks_passed": true,
-      "elapsed_ns": 667324,
+      "elapsed_ns": 665861,
       "error_category": null,
       "expected_status": "fail",
       "id": "trace-15",
@@ -465,7 +465,7 @@
     {
       "category": "unknown_event_field",
       "checks_passed": true,
-      "elapsed_ns": 640827,
+      "elapsed_ns": 566749,
       "error_category": null,
       "expected_status": "fail",
       "id": "trace-16",
@@ -477,7 +477,7 @@
     {
       "category": "unknown_export_context",
       "checks_passed": true,
-      "elapsed_ns": 877541,
+      "elapsed_ns": 689655,
       "error_category": null,
       "expected_status": "fail",
       "id": "trace-17",
@@ -489,7 +489,7 @@
     {
       "category": "unsupported_export_events",
       "checks_passed": true,
-      "elapsed_ns": 764945,
+      "elapsed_ns": 497147,
       "error_category": null,
       "expected_status": "fail",
       "id": "trace-18",
@@ -501,7 +501,7 @@
     {
       "category": "upstream_dropped_attributes",
       "checks_passed": true,
-      "elapsed_ns": 720358,
+      "elapsed_ns": 980730,
       "error_category": null,
       "expected_status": "fail",
       "id": "trace-19",
@@ -513,7 +513,7 @@
     {
       "category": "unsupported_export_links",
       "checks_passed": true,
-      "elapsed_ns": 670351,
+      "elapsed_ns": 667408,
       "error_category": null,
       "expected_status": "fail",
       "id": "trace-20",
@@ -525,7 +525,7 @@
     {
       "category": "missing_parent",
       "checks_passed": true,
-      "elapsed_ns": 187245,
+      "elapsed_ns": 181912,
       "error_category": "graph_invalid",
       "expected_status": "invalid",
       "id": "trace-21",
@@ -537,7 +537,7 @@
     {
       "category": "cycle",
       "checks_passed": true,
-      "elapsed_ns": 139766,
+      "elapsed_ns": 146397,
       "error_category": "graph_invalid",
       "expected_status": "invalid",
       "id": "trace-22",
@@ -549,7 +549,7 @@
     {
       "category": "child_before_parent",
       "checks_passed": true,
-      "elapsed_ns": 135383,
+      "elapsed_ns": 164661,
       "error_category": "graph_invalid",
       "expected_status": "invalid",
       "id": "trace-23",
@@ -561,7 +561,7 @@
     {
       "category": "boolean_integer_attribute",
       "checks_passed": true,
-      "elapsed_ns": 119712,
+      "elapsed_ns": 132928,
       "error_category": "schema_invalid",
       "expected_status": "invalid",
       "id": "trace-24",
@@ -573,7 +573,7 @@
     {
       "category": "boolean_timestamp",
       "checks_passed": true,
-      "elapsed_ns": 58290,
+      "elapsed_ns": 65512,
       "error_category": "schema_invalid",
       "expected_status": "invalid",
       "id": "trace-25",
@@ -585,7 +585,7 @@
     {
       "category": "duplicate_span",
       "checks_passed": true,
-      "elapsed_ns": 84258,
+      "elapsed_ns": 86768,
       "error_category": "duplicate_identity",
       "expected_status": "invalid",
       "id": "trace-26",
@@ -597,7 +597,7 @@
     {
       "category": "zero_console_identity",
       "checks_passed": true,
-      "elapsed_ns": 257672,
+      "elapsed_ns": 254728,
       "error_category": "schema_invalid",
       "expected_status": "invalid",
       "id": "trace-27",
@@ -609,7 +609,7 @@
     {
       "category": "wire_encoding_confusion",
       "checks_passed": true,
-      "elapsed_ns": 315576,
+      "elapsed_ns": 322391,
       "error_category": "schema_invalid",
       "expected_status": "invalid",
       "id": "trace-28",
@@ -621,7 +621,7 @@
     {
       "category": "string_boolean_attribute",
       "checks_passed": true,
-      "elapsed_ns": 87118,
+      "elapsed_ns": 99013,
       "error_category": "schema_invalid",
       "expected_status": "invalid",
       "id": "trace-29",
@@ -633,7 +633,7 @@
     {
       "category": "empty_export",
       "checks_passed": true,
-      "elapsed_ns": 132358,
+      "elapsed_ns": 132163,
       "error_category": "schema_invalid",
       "expected_status": "invalid",
       "id": "trace-30",
