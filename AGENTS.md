@@ -40,3 +40,7 @@ Keep live integrations out of offline profiles. Do not publish .planning or loca
 ## Day 3 exporters
 
 Maintain exact capture pins, fixture hashes, base64-versus-hex distinctions, integer timestamps and typed attributes. Preserve losses and unknown metadata explicitly. Capture dependencies are development-only. Do not claim the entire OTel format or upstream endorsement.
+
+## Day 4 corpus integrity
+
+Keep fixture labels independent of evaluator output. A benchmark pass means all labelled statuses and report checks matched; expected negative/invalid cases are not successful domain evaluations. Preserve exact denominators, input hashes, baseline limitations and descriptive timing. Never tune labels to conceal a failed case or publish real private inputs. No live requests are authorized by an offline benchmark.

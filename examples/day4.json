@@ -1,0 +1,1686 @@
+{
+  "schema_version": 4,
+  "corpus_profile": "day4-labelled-corpus-v1",
+  "cases": [
+    {
+      "id": "trace-01",
+      "category": "canonical_control",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "target": "canonical-v2",
+        "events": [
+          {
+            "id": "root",
+            "parent_id": null,
+            "name": "agent.run",
+            "timestamp_ns": 100,
+            "attributes": {
+              "service.name": "synthetic-agent",
+              "success": true,
+              "tags": [
+                "offline"
+              ]
+            },
+            "provenance": {
+              "source_profile": "synthetic-v2",
+              "record_id": "record-1"
+            }
+          },
+          {
+            "id": "tool",
+            "parent_id": "root",
+            "name": "tool.call",
+            "timestamp_ns": 150,
+            "attributes": {
+              "tool.name": "lookup_fixture",
+              "duration_ms": 1.5,
+              "agent.step": 1
+            },
+            "provenance": {
+              "source_profile": "synthetic-v2",
+              "record_id": "record-2"
+            }
+          }
+        ]
+      },
+      "checks": {
+        "/loss_count": 0
+      }
+    },
+    {
+      "id": "trace-02",
+      "category": "reordered_valid_graph",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "target": "canonical-v2",
+        "events": [
+          {
+            "id": "tool",
+            "parent_id": "root",
+            "name": "tool.call",
+            "timestamp_ns": 150,
+            "attributes": {
+              "tool.name": "lookup_fixture",
+              "duration_ms": 1.5,
+              "agent.step": 1
+            },
+            "provenance": {
+              "source_profile": "synthetic-v2",
+              "record_id": "record-2"
+            }
+          },
+          {
+            "id": "root",
+            "parent_id": null,
+            "name": "agent.run",
+            "timestamp_ns": 100,
+            "attributes": {
+              "service.name": "synthetic-agent",
+              "success": true,
+              "tags": [
+                "offline"
+              ]
+            },
+            "provenance": {
+              "source_profile": "synthetic-v2",
+              "record_id": "record-1"
+            }
+          }
+        ]
+      },
+      "checks": {
+        "/loss_count": 0
+      }
+    },
+    {
+      "id": "trace-03",
+      "category": "recorded_console",
+      "expected_status": "pass",
+      "input": {
+        "adapter_profile": "otel-python-console-1.27.0-v1",
+        "recording": [
+          {
+            "attributes": {
+              "agent.step": 0,
+              "success": true
+            },
+            "context": {
+              "span_id": "0x0000000000000001",
+              "trace_id": "0x1234567890abcdef1234567890abcdef",
+              "trace_state": "[]"
+            },
+            "end_time": "2023-11-14T22:13:20.002000Z",
+            "events": [],
+            "kind": "SpanKind.INTERNAL",
+            "links": [],
+            "name": "agent.run",
+            "parent_id": null,
+            "resource": {
+              "attributes": {
+                "service.name": "synthetic-agent"
+              },
+              "schema_url": ""
+            },
+            "start_time": "2023-11-14T22:13:20.000000Z",
+            "status": {
+              "status_code": "OK"
+            }
+          },
+          {
+            "attributes": {
+              "tags": [
+                "offline",
+                "synthetic"
+              ],
+              "tool.name": "lookup"
+            },
+            "context": {
+              "span_id": "0x0000000000000002",
+              "trace_id": "0x1234567890abcdef1234567890abcdef",
+              "trace_state": "[]"
+            },
+            "end_time": "2023-11-14T22:13:20.001000Z",
+            "events": [],
+            "kind": "SpanKind.CLIENT",
+            "links": [],
+            "name": "tool.lookup",
+            "parent_id": "0x0000000000000001",
+            "resource": {
+              "attributes": {
+                "service.name": "synthetic-agent"
+              },
+              "schema_url": ""
+            },
+            "start_time": "2023-11-14T22:13:20.000500Z",
+            "status": {
+              "description": "synthetic timeout",
+              "status_code": "ERROR"
+            }
+          }
+        ],
+        "schema_version": 2
+      },
+      "checks": {
+        "/loss_count": 0
+      }
+    },
+    {
+      "id": "trace-04",
+      "category": "recorded_otlp",
+      "expected_status": "pass",
+      "input": {
+        "adapter_profile": "otel-python-otlp-protobuf-json-1.27.0-v1",
+        "recording": {
+          "resourceSpans": [
+            {
+              "resource": {
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "synthetic-agent"
+                    }
+                  }
+                ]
+              },
+              "scopeSpans": [
+                {
+                  "scope": {
+                    "name": "playbook.synthetic",
+                    "version": "1.0.0"
+                  },
+                  "spans": [
+                    {
+                      "attributes": [
+                        {
+                          "key": "agent.step",
+                          "value": {
+                            "intValue": "0"
+                          }
+                        },
+                        {
+                          "key": "success",
+                          "value": {
+                            "boolValue": true
+                          }
+                        }
+                      ],
+                      "endTimeUnixNano": "1700000000002000000",
+                      "flags": 256,
+                      "kind": "SPAN_KIND_INTERNAL",
+                      "name": "agent.run",
+                      "spanId": "AAAAAAAAAAE=",
+                      "startTimeUnixNano": "1700000000000000000",
+                      "status": {
+                        "code": "STATUS_CODE_OK"
+                      },
+                      "traceId": "EjRWeJCrze8SNFZ4kKvN7w=="
+                    },
+                    {
+                      "attributes": [
+                        {
+                          "key": "tool.name",
+                          "value": {
+                            "stringValue": "lookup"
+                          }
+                        },
+                        {
+                          "key": "tags",
+                          "value": {
+                            "arrayValue": {
+                              "values": [
+                                {
+                                  "stringValue": "offline"
+                                },
+                                {
+                                  "stringValue": "synthetic"
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      ],
+                      "endTimeUnixNano": "1700000000001000000",
+                      "flags": 256,
+                      "kind": "SPAN_KIND_CLIENT",
+                      "name": "tool.lookup",
+                      "parentSpanId": "AAAAAAAAAAE=",
+                      "spanId": "AAAAAAAAAAI=",
+                      "startTimeUnixNano": "1700000000000500000",
+                      "status": {
+                        "code": "STATUS_CODE_ERROR",
+                        "message": "synthetic timeout"
+                      },
+                      "traceId": "EjRWeJCrze8SNFZ4kKvN7w=="
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "schema_version": 2
+      },
+      "checks": {
+        "/loss_count": 0
+      }
+    },
+    {
+      "id": "trace-05",
+      "category": "typed_integer_zero",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "target": "canonical-v2",
+        "events": [
+          {
+            "id": "root",
+            "parent_id": null,
+            "name": "agent.run",
+            "timestamp_ns": 100,
+            "attributes": {
+              "service.name": "synthetic-agent",
+              "success": true,
+              "tags": [
+                "offline"
+              ],
+              "token_count": 0
+            },
+            "provenance": {
+              "source_profile": "synthetic-v2",
+              "record_id": "record-1"
+            }
+          },
+          {
+            "id": "tool",
+            "parent_id": "root",
+            "name": "tool.call",
+            "timestamp_ns": 150,
+            "attributes": {
+              "tool.name": "lookup_fixture",
+              "duration_ms": 1.5,
+              "agent.step": 1
+            },
+            "provenance": {
+              "source_profile": "synthetic-v2",
+              "record_id": "record-2"
+            }
+          }
+        ]
+      },
+      "checks": {}
+    },
+    {
+      "id": "trace-06",
+      "category": "typed_boolean_false",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "target": "canonical-v2",
+        "events": [
+          {
+            "id": "root",
+            "parent_id": null,
+            "name": "agent.run",
+            "timestamp_ns": 100,
+            "attributes": {
+              "service.name": "synthetic-agent",
+              "success": false,
+              "tags": [
+                "offline"
+              ]
+            },
+            "provenance": {
+              "source_profile": "synthetic-v2",
+              "record_id": "record-1"
+            }
+          },
+          {
+            "id": "tool",
+            "parent_id": "root",
+            "name": "tool.call",
+            "timestamp_ns": 150,
+            "attributes": {
+              "tool.name": "lookup_fixture",
+              "duration_ms": 1.5,
+              "agent.step": 1
+            },
+            "provenance": {
+              "source_profile": "synthetic-v2",
+              "record_id": "record-2"
+            }
+          }
+        ]
+      },
+      "checks": {}
+    },
+    {
+      "id": "trace-07",
+      "category": "empty_array_preserved",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "target": "canonical-v2",
+        "events": [
+          {
+            "id": "root",
+            "parent_id": null,
+            "name": "agent.run",
+            "timestamp_ns": 100,
+            "attributes": {
+              "service.name": "synthetic-agent",
+              "success": true,
+              "tags": [
+                "offline"
+              ]
+            },
+            "provenance": {
+              "source_profile": "synthetic-v2",
+              "record_id": "record-1"
+            }
+          },
+          {
+            "id": "tool",
+            "parent_id": "root",
+            "name": "tool.call",
+            "timestamp_ns": 150,
+            "attributes": {
+              "tool.name": "lookup_fixture",
+              "duration_ms": 1.5,
+              "agent.step": 1,
+              "tags": []
+            },
+            "provenance": {
+              "source_profile": "synthetic-v2",
+              "record_id": "record-2"
+            }
+          }
+        ]
+      },
+      "checks": {}
+    },
+    {
+      "id": "trace-08",
+      "category": "sensitive_supported_attribute",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "target": "canonical-v2",
+        "events": [
+          {
+            "id": "root",
+            "parent_id": null,
+            "name": "agent.run",
+            "timestamp_ns": 100,
+            "attributes": {
+              "service.name": "synthetic-agent",
+              "success": true,
+              "tags": [
+                "offline"
+              ],
+              "gen_ai.request.model": "SYNTHETIC_TRACE_PRIVATE"
+            },
+            "provenance": {
+              "source_profile": "synthetic-v2",
+              "record_id": "record-1"
+            }
+          },
+          {
+            "id": "tool",
+            "parent_id": "root",
+            "name": "tool.call",
+            "timestamp_ns": 150,
+            "attributes": {
+              "tool.name": "lookup_fixture",
+              "duration_ms": 1.5,
+              "agent.step": 1
+            },
+            "provenance": {
+              "source_profile": "synthetic-v2",
+              "record_id": "record-2"
+            }
+          }
+        ]
+      },
+      "checks": {}
+    },
+    {
+      "id": "trace-09",
+      "category": "empty_attributes",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "target": "canonical-v2",
+        "events": [
+          {
+            "id": "root",
+            "parent_id": null,
+            "name": "agent.run",
+            "timestamp_ns": 100,
+            "attributes": {},
+            "provenance": {
+              "source_profile": "synthetic-v2",
+              "record_id": "record-1"
+            }
+          },
+          {
+            "id": "tool",
+            "parent_id": "root",
+            "name": "tool.call",
+            "timestamp_ns": 150,
+            "attributes": {
+              "tool.name": "lookup_fixture",
+              "duration_ms": 1.5,
+              "agent.step": 1
+            },
+            "provenance": {
+              "source_profile": "synthetic-v2",
+              "record_id": "record-2"
+            }
+          }
+        ]
+      },
+      "checks": {}
+    },
+    {
+      "id": "trace-10",
+      "category": "equal_parent_timestamp",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "target": "canonical-v2",
+        "events": [
+          {
+            "id": "root",
+            "parent_id": null,
+            "name": "agent.run",
+            "timestamp_ns": 100,
+            "attributes": {
+              "service.name": "synthetic-agent",
+              "success": true,
+              "tags": [
+                "offline"
+              ]
+            },
+            "provenance": {
+              "source_profile": "synthetic-v2",
+              "record_id": "record-1"
+            }
+          },
+          {
+            "id": "tool",
+            "parent_id": "root",
+            "name": "tool.call",
+            "timestamp_ns": 100,
+            "attributes": {
+              "tool.name": "lookup_fixture",
+              "duration_ms": 1.5,
+              "agent.step": 1
+            },
+            "provenance": {
+              "source_profile": "synthetic-v2",
+              "record_id": "record-2"
+            }
+          }
+        ]
+      },
+      "checks": {}
+    },
+    {
+      "id": "trace-11",
+      "category": "unknown_attribute",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "target": "canonical-v2",
+        "events": [
+          {
+            "id": "root",
+            "parent_id": null,
+            "name": "agent.run",
+            "timestamp_ns": 100,
+            "attributes": {
+              "service.name": "synthetic-agent",
+              "success": true,
+              "tags": [
+                "offline"
+              ],
+              "private_unknown_0": "SYNTHETIC_UNKNOWN_TRACE"
+            },
+            "provenance": {
+              "source_profile": "synthetic-v2",
+              "record_id": "record-1"
+            }
+          },
+          {
+            "id": "tool",
+            "parent_id": "root",
+            "name": "tool.call",
+            "timestamp_ns": 150,
+            "attributes": {
+              "tool.name": "lookup_fixture",
+              "duration_ms": 1.5,
+              "agent.step": 1
+            },
+            "provenance": {
+              "source_profile": "synthetic-v2",
+              "record_id": "record-2"
+            }
+          }
+        ]
+      },
+      "checks": {
+        "/loss_count": 1
+      }
+    },
+    {
+      "id": "trace-12",
+      "category": "unknown_attribute",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "target": "canonical-v2",
+        "events": [
+          {
+            "id": "root",
+            "parent_id": null,
+            "name": "agent.run",
+            "timestamp_ns": 100,
+            "attributes": {
+              "service.name": "synthetic-agent",
+              "success": true,
+              "tags": [
+                "offline"
+              ]
+            },
+            "provenance": {
+              "source_profile": "synthetic-v2",
+              "record_id": "record-1"
+            }
+          },
+          {
+            "id": "tool",
+            "parent_id": "root",
+            "name": "tool.call",
+            "timestamp_ns": 150,
+            "attributes": {
+              "tool.name": "lookup_fixture",
+              "duration_ms": 1.5,
+              "agent.step": 1,
+              "private_unknown_1": "SYNTHETIC_UNKNOWN_TRACE"
+            },
+            "provenance": {
+              "source_profile": "synthetic-v2",
+              "record_id": "record-2"
+            }
+          }
+        ]
+      },
+      "checks": {
+        "/loss_count": 1
+      }
+    },
+    {
+      "id": "trace-13",
+      "category": "unknown_attribute",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "target": "canonical-v2",
+        "events": [
+          {
+            "id": "root",
+            "parent_id": null,
+            "name": "agent.run",
+            "timestamp_ns": 100,
+            "attributes": {
+              "service.name": "synthetic-agent",
+              "success": true,
+              "tags": [
+                "offline"
+              ],
+              "private_unknown_2": "SYNTHETIC_UNKNOWN_TRACE"
+            },
+            "provenance": {
+              "source_profile": "synthetic-v2",
+              "record_id": "record-1"
+            }
+          },
+          {
+            "id": "tool",
+            "parent_id": "root",
+            "name": "tool.call",
+            "timestamp_ns": 150,
+            "attributes": {
+              "tool.name": "lookup_fixture",
+              "duration_ms": 1.5,
+              "agent.step": 1
+            },
+            "provenance": {
+              "source_profile": "synthetic-v2",
+              "record_id": "record-2"
+            }
+          }
+        ]
+      },
+      "checks": {
+        "/loss_count": 1
+      }
+    },
+    {
+      "id": "trace-14",
+      "category": "legacy_projection_loss",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "target": "legacy-spans-v1",
+        "events": [
+          {
+            "id": "root",
+            "parent_id": null,
+            "name": "agent.run",
+            "timestamp_ns": 100,
+            "attributes": {
+              "service.name": "synthetic-agent",
+              "success": true,
+              "tags": [
+                "offline"
+              ]
+            },
+            "provenance": {
+              "source_profile": "synthetic-v2",
+              "record_id": "record-1"
+            }
+          },
+          {
+            "id": "tool",
+            "parent_id": "root",
+            "name": "tool.call",
+            "timestamp_ns": 150,
+            "attributes": {
+              "tool.name": "lookup_fixture",
+              "duration_ms": 1.5,
+              "agent.step": 1
+            },
+            "provenance": {
+              "source_profile": "synthetic-v2",
+              "record_id": "record-2"
+            }
+          }
+        ]
+      },
+      "checks": {
+        "/loss_count": 6
+      }
+    },
+    {
+      "id": "trace-15",
+      "category": "unknown_event_field",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "target": "canonical-v2",
+        "events": [
+          {
+            "id": "root",
+            "parent_id": null,
+            "name": "agent.run",
+            "timestamp_ns": 100,
+            "attributes": {
+              "service.name": "synthetic-agent",
+              "success": true,
+              "tags": [
+                "offline"
+              ]
+            },
+            "provenance": {
+              "source_profile": "synthetic-v2",
+              "record_id": "record-1"
+            },
+            "private_extension_0": "SYNTHETIC_EXTENSION"
+          },
+          {
+            "id": "tool",
+            "parent_id": "root",
+            "name": "tool.call",
+            "timestamp_ns": 150,
+            "attributes": {
+              "tool.name": "lookup_fixture",
+              "duration_ms": 1.5,
+              "agent.step": 1
+            },
+            "provenance": {
+              "source_profile": "synthetic-v2",
+              "record_id": "record-2"
+            }
+          }
+        ]
+      },
+      "checks": {
+        "/loss_count": 1
+      }
+    },
+    {
+      "id": "trace-16",
+      "category": "unknown_event_field",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "target": "canonical-v2",
+        "events": [
+          {
+            "id": "root",
+            "parent_id": null,
+            "name": "agent.run",
+            "timestamp_ns": 100,
+            "attributes": {
+              "service.name": "synthetic-agent",
+              "success": true,
+              "tags": [
+                "offline"
+              ]
+            },
+            "provenance": {
+              "source_profile": "synthetic-v2",
+              "record_id": "record-1"
+            }
+          },
+          {
+            "id": "tool",
+            "parent_id": "root",
+            "name": "tool.call",
+            "timestamp_ns": 150,
+            "attributes": {
+              "tool.name": "lookup_fixture",
+              "duration_ms": 1.5,
+              "agent.step": 1
+            },
+            "provenance": {
+              "source_profile": "synthetic-v2",
+              "record_id": "record-2"
+            },
+            "private_extension_1": "SYNTHETIC_EXTENSION"
+          }
+        ]
+      },
+      "checks": {
+        "/loss_count": 1
+      }
+    },
+    {
+      "id": "trace-17",
+      "category": "unknown_export_context",
+      "expected_status": "fail",
+      "input": {
+        "adapter_profile": "otel-python-console-1.27.0-v1",
+        "recording": [
+          {
+            "attributes": {
+              "agent.step": 0,
+              "success": true
+            },
+            "context": {
+              "span_id": "0x0000000000000001",
+              "trace_id": "0x1234567890abcdef1234567890abcdef",
+              "trace_state": "[]",
+              "futureField": "SYNTHETIC_CONTEXT_PRIVATE"
+            },
+            "end_time": "2023-11-14T22:13:20.002000Z",
+            "events": [],
+            "kind": "SpanKind.INTERNAL",
+            "links": [],
+            "name": "agent.run",
+            "parent_id": null,
+            "resource": {
+              "attributes": {
+                "service.name": "synthetic-agent"
+              },
+              "schema_url": ""
+            },
+            "start_time": "2023-11-14T22:13:20.000000Z",
+            "status": {
+              "status_code": "OK"
+            }
+          },
+          {
+            "attributes": {
+              "tags": [
+                "offline",
+                "synthetic"
+              ],
+              "tool.name": "lookup"
+            },
+            "context": {
+              "span_id": "0x0000000000000002",
+              "trace_id": "0x1234567890abcdef1234567890abcdef",
+              "trace_state": "[]"
+            },
+            "end_time": "2023-11-14T22:13:20.001000Z",
+            "events": [],
+            "kind": "SpanKind.CLIENT",
+            "links": [],
+            "name": "tool.lookup",
+            "parent_id": "0x0000000000000001",
+            "resource": {
+              "attributes": {
+                "service.name": "synthetic-agent"
+              },
+              "schema_url": ""
+            },
+            "start_time": "2023-11-14T22:13:20.000500Z",
+            "status": {
+              "description": "synthetic timeout",
+              "status_code": "ERROR"
+            }
+          }
+        ],
+        "schema_version": 2
+      },
+      "checks": {
+        "/loss_count": 1
+      }
+    },
+    {
+      "id": "trace-18",
+      "category": "unsupported_export_events",
+      "expected_status": "fail",
+      "input": {
+        "adapter_profile": "otel-python-console-1.27.0-v1",
+        "recording": [
+          {
+            "attributes": {
+              "agent.step": 0,
+              "success": true
+            },
+            "context": {
+              "span_id": "0x0000000000000001",
+              "trace_id": "0x1234567890abcdef1234567890abcdef",
+              "trace_state": "[]"
+            },
+            "end_time": "2023-11-14T22:13:20.002000Z",
+            "events": [
+              {
+                "name": "synthetic-event"
+              }
+            ],
+            "kind": "SpanKind.INTERNAL",
+            "links": [],
+            "name": "agent.run",
+            "parent_id": null,
+            "resource": {
+              "attributes": {
+                "service.name": "synthetic-agent"
+              },
+              "schema_url": ""
+            },
+            "start_time": "2023-11-14T22:13:20.000000Z",
+            "status": {
+              "status_code": "OK"
+            }
+          },
+          {
+            "attributes": {
+              "tags": [
+                "offline",
+                "synthetic"
+              ],
+              "tool.name": "lookup"
+            },
+            "context": {
+              "span_id": "0x0000000000000002",
+              "trace_id": "0x1234567890abcdef1234567890abcdef",
+              "trace_state": "[]"
+            },
+            "end_time": "2023-11-14T22:13:20.001000Z",
+            "events": [],
+            "kind": "SpanKind.CLIENT",
+            "links": [],
+            "name": "tool.lookup",
+            "parent_id": "0x0000000000000001",
+            "resource": {
+              "attributes": {
+                "service.name": "synthetic-agent"
+              },
+              "schema_url": ""
+            },
+            "start_time": "2023-11-14T22:13:20.000500Z",
+            "status": {
+              "description": "synthetic timeout",
+              "status_code": "ERROR"
+            }
+          }
+        ],
+        "schema_version": 2
+      },
+      "checks": {
+        "/loss_count": 1
+      }
+    },
+    {
+      "id": "trace-19",
+      "category": "upstream_dropped_attributes",
+      "expected_status": "fail",
+      "input": {
+        "adapter_profile": "otel-python-otlp-protobuf-json-1.27.0-v1",
+        "recording": {
+          "resourceSpans": [
+            {
+              "resource": {
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "synthetic-agent"
+                    }
+                  }
+                ]
+              },
+              "scopeSpans": [
+                {
+                  "scope": {
+                    "name": "playbook.synthetic",
+                    "version": "1.0.0"
+                  },
+                  "spans": [
+                    {
+                      "attributes": [
+                        {
+                          "key": "agent.step",
+                          "value": {
+                            "intValue": "0"
+                          }
+                        },
+                        {
+                          "key": "success",
+                          "value": {
+                            "boolValue": true
+                          }
+                        }
+                      ],
+                      "endTimeUnixNano": "1700000000002000000",
+                      "flags": 256,
+                      "kind": "SPAN_KIND_INTERNAL",
+                      "name": "agent.run",
+                      "spanId": "AAAAAAAAAAE=",
+                      "startTimeUnixNano": "1700000000000000000",
+                      "status": {
+                        "code": "STATUS_CODE_OK"
+                      },
+                      "traceId": "EjRWeJCrze8SNFZ4kKvN7w==",
+                      "droppedAttributesCount": 2
+                    },
+                    {
+                      "attributes": [
+                        {
+                          "key": "tool.name",
+                          "value": {
+                            "stringValue": "lookup"
+                          }
+                        },
+                        {
+                          "key": "tags",
+                          "value": {
+                            "arrayValue": {
+                              "values": [
+                                {
+                                  "stringValue": "offline"
+                                },
+                                {
+                                  "stringValue": "synthetic"
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      ],
+                      "endTimeUnixNano": "1700000000001000000",
+                      "flags": 256,
+                      "kind": "SPAN_KIND_CLIENT",
+                      "name": "tool.lookup",
+                      "parentSpanId": "AAAAAAAAAAE=",
+                      "spanId": "AAAAAAAAAAI=",
+                      "startTimeUnixNano": "1700000000000500000",
+                      "status": {
+                        "code": "STATUS_CODE_ERROR",
+                        "message": "synthetic timeout"
+                      },
+                      "traceId": "EjRWeJCrze8SNFZ4kKvN7w=="
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "schema_version": 2
+      },
+      "checks": {
+        "/loss_count": 1
+      }
+    },
+    {
+      "id": "trace-20",
+      "category": "unsupported_export_links",
+      "expected_status": "fail",
+      "input": {
+        "adapter_profile": "otel-python-otlp-protobuf-json-1.27.0-v1",
+        "recording": {
+          "resourceSpans": [
+            {
+              "resource": {
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "synthetic-agent"
+                    }
+                  }
+                ]
+              },
+              "scopeSpans": [
+                {
+                  "scope": {
+                    "name": "playbook.synthetic",
+                    "version": "1.0.0"
+                  },
+                  "spans": [
+                    {
+                      "attributes": [
+                        {
+                          "key": "agent.step",
+                          "value": {
+                            "intValue": "0"
+                          }
+                        },
+                        {
+                          "key": "success",
+                          "value": {
+                            "boolValue": true
+                          }
+                        }
+                      ],
+                      "endTimeUnixNano": "1700000000002000000",
+                      "flags": 256,
+                      "kind": "SPAN_KIND_INTERNAL",
+                      "name": "agent.run",
+                      "spanId": "AAAAAAAAAAE=",
+                      "startTimeUnixNano": "1700000000000000000",
+                      "status": {
+                        "code": "STATUS_CODE_OK"
+                      },
+                      "traceId": "EjRWeJCrze8SNFZ4kKvN7w==",
+                      "links": [
+                        {
+                          "traceId": "synthetic"
+                        }
+                      ]
+                    },
+                    {
+                      "attributes": [
+                        {
+                          "key": "tool.name",
+                          "value": {
+                            "stringValue": "lookup"
+                          }
+                        },
+                        {
+                          "key": "tags",
+                          "value": {
+                            "arrayValue": {
+                              "values": [
+                                {
+                                  "stringValue": "offline"
+                                },
+                                {
+                                  "stringValue": "synthetic"
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      ],
+                      "endTimeUnixNano": "1700000000001000000",
+                      "flags": 256,
+                      "kind": "SPAN_KIND_CLIENT",
+                      "name": "tool.lookup",
+                      "parentSpanId": "AAAAAAAAAAE=",
+                      "spanId": "AAAAAAAAAAI=",
+                      "startTimeUnixNano": "1700000000000500000",
+                      "status": {
+                        "code": "STATUS_CODE_ERROR",
+                        "message": "synthetic timeout"
+                      },
+                      "traceId": "EjRWeJCrze8SNFZ4kKvN7w=="
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "schema_version": 2
+      },
+      "checks": {
+        "/loss_count": 1
+      }
+    },
+    {
+      "id": "trace-21",
+      "category": "missing_parent",
+      "expected_status": "invalid",
+      "input": {
+        "schema_version": 2,
+        "target": "canonical-v2",
+        "events": [
+          {
+            "id": "root",
+            "parent_id": null,
+            "name": "agent.run",
+            "timestamp_ns": 100,
+            "attributes": {
+              "service.name": "synthetic-agent",
+              "success": true,
+              "tags": [
+                "offline"
+              ]
+            },
+            "provenance": {
+              "source_profile": "synthetic-v2",
+              "record_id": "record-1"
+            }
+          },
+          {
+            "id": "tool",
+            "parent_id": "absent",
+            "name": "tool.call",
+            "timestamp_ns": 150,
+            "attributes": {
+              "tool.name": "lookup_fixture",
+              "duration_ms": 1.5,
+              "agent.step": 1
+            },
+            "provenance": {
+              "source_profile": "synthetic-v2",
+              "record_id": "record-2"
+            }
+          }
+        ]
+      },
+      "checks": {},
+      "expected_error": "graph_invalid"
+    },
+    {
+      "id": "trace-22",
+      "category": "cycle",
+      "expected_status": "invalid",
+      "input": {
+        "schema_version": 2,
+        "target": "canonical-v2",
+        "events": [
+          {
+            "id": "root",
+            "parent_id": "tool",
+            "name": "agent.run",
+            "timestamp_ns": 100,
+            "attributes": {
+              "service.name": "synthetic-agent",
+              "success": true,
+              "tags": [
+                "offline"
+              ]
+            },
+            "provenance": {
+              "source_profile": "synthetic-v2",
+              "record_id": "record-1"
+            }
+          },
+          {
+            "id": "tool",
+            "parent_id": "root",
+            "name": "tool.call",
+            "timestamp_ns": 150,
+            "attributes": {
+              "tool.name": "lookup_fixture",
+              "duration_ms": 1.5,
+              "agent.step": 1
+            },
+            "provenance": {
+              "source_profile": "synthetic-v2",
+              "record_id": "record-2"
+            }
+          }
+        ]
+      },
+      "checks": {},
+      "expected_error": "graph_invalid"
+    },
+    {
+      "id": "trace-23",
+      "category": "child_before_parent",
+      "expected_status": "invalid",
+      "input": {
+        "schema_version": 2,
+        "target": "canonical-v2",
+        "events": [
+          {
+            "id": "root",
+            "parent_id": null,
+            "name": "agent.run",
+            "timestamp_ns": 100,
+            "attributes": {
+              "service.name": "synthetic-agent",
+              "success": true,
+              "tags": [
+                "offline"
+              ]
+            },
+            "provenance": {
+              "source_profile": "synthetic-v2",
+              "record_id": "record-1"
+            }
+          },
+          {
+            "id": "tool",
+            "parent_id": "root",
+            "name": "tool.call",
+            "timestamp_ns": 99,
+            "attributes": {
+              "tool.name": "lookup_fixture",
+              "duration_ms": 1.5,
+              "agent.step": 1
+            },
+            "provenance": {
+              "source_profile": "synthetic-v2",
+              "record_id": "record-2"
+            }
+          }
+        ]
+      },
+      "checks": {},
+      "expected_error": "graph_invalid"
+    },
+    {
+      "id": "trace-24",
+      "category": "boolean_integer_attribute",
+      "expected_status": "invalid",
+      "input": {
+        "schema_version": 2,
+        "target": "canonical-v2",
+        "events": [
+          {
+            "id": "root",
+            "parent_id": null,
+            "name": "agent.run",
+            "timestamp_ns": 100,
+            "attributes": {
+              "service.name": "synthetic-agent",
+              "success": true,
+              "tags": [
+                "offline"
+              ]
+            },
+            "provenance": {
+              "source_profile": "synthetic-v2",
+              "record_id": "record-1"
+            }
+          },
+          {
+            "id": "tool",
+            "parent_id": "root",
+            "name": "tool.call",
+            "timestamp_ns": 150,
+            "attributes": {
+              "tool.name": "lookup_fixture",
+              "duration_ms": 1.5,
+              "agent.step": true
+            },
+            "provenance": {
+              "source_profile": "synthetic-v2",
+              "record_id": "record-2"
+            }
+          }
+        ]
+      },
+      "checks": {}
+    },
+    {
+      "id": "trace-25",
+      "category": "boolean_timestamp",
+      "expected_status": "invalid",
+      "input": {
+        "schema_version": 2,
+        "target": "canonical-v2",
+        "events": [
+          {
+            "id": "root",
+            "parent_id": null,
+            "name": "agent.run",
+            "timestamp_ns": false,
+            "attributes": {
+              "service.name": "synthetic-agent",
+              "success": true,
+              "tags": [
+                "offline"
+              ]
+            },
+            "provenance": {
+              "source_profile": "synthetic-v2",
+              "record_id": "record-1"
+            }
+          },
+          {
+            "id": "tool",
+            "parent_id": "root",
+            "name": "tool.call",
+            "timestamp_ns": 150,
+            "attributes": {
+              "tool.name": "lookup_fixture",
+              "duration_ms": 1.5,
+              "agent.step": 1
+            },
+            "provenance": {
+              "source_profile": "synthetic-v2",
+              "record_id": "record-2"
+            }
+          }
+        ]
+      },
+      "checks": {}
+    },
+    {
+      "id": "trace-26",
+      "category": "duplicate_span",
+      "expected_status": "invalid",
+      "input": {
+        "schema_version": 2,
+        "target": "canonical-v2",
+        "events": [
+          {
+            "id": "root",
+            "parent_id": null,
+            "name": "agent.run",
+            "timestamp_ns": 100,
+            "attributes": {
+              "service.name": "synthetic-agent",
+              "success": true,
+              "tags": [
+                "offline"
+              ]
+            },
+            "provenance": {
+              "source_profile": "synthetic-v2",
+              "record_id": "record-1"
+            }
+          },
+          {
+            "id": "root",
+            "parent_id": "root",
+            "name": "tool.call",
+            "timestamp_ns": 150,
+            "attributes": {
+              "tool.name": "lookup_fixture",
+              "duration_ms": 1.5,
+              "agent.step": 1
+            },
+            "provenance": {
+              "source_profile": "synthetic-v2",
+              "record_id": "record-2"
+            }
+          }
+        ]
+      },
+      "checks": {},
+      "expected_error": "duplicate_identity"
+    },
+    {
+      "id": "trace-27",
+      "category": "zero_console_identity",
+      "expected_status": "invalid",
+      "input": {
+        "adapter_profile": "otel-python-console-1.27.0-v1",
+        "recording": [
+          {
+            "attributes": {
+              "agent.step": 0,
+              "success": true
+            },
+            "context": {
+              "span_id": "0x0000000000000000",
+              "trace_id": "0x1234567890abcdef1234567890abcdef",
+              "trace_state": "[]"
+            },
+            "end_time": "2023-11-14T22:13:20.002000Z",
+            "events": [],
+            "kind": "SpanKind.INTERNAL",
+            "links": [],
+            "name": "agent.run",
+            "parent_id": null,
+            "resource": {
+              "attributes": {
+                "service.name": "synthetic-agent"
+              },
+              "schema_url": ""
+            },
+            "start_time": "2023-11-14T22:13:20.000000Z",
+            "status": {
+              "status_code": "OK"
+            }
+          },
+          {
+            "attributes": {
+              "tags": [
+                "offline",
+                "synthetic"
+              ],
+              "tool.name": "lookup"
+            },
+            "context": {
+              "span_id": "0x0000000000000002",
+              "trace_id": "0x1234567890abcdef1234567890abcdef",
+              "trace_state": "[]"
+            },
+            "end_time": "2023-11-14T22:13:20.001000Z",
+            "events": [],
+            "kind": "SpanKind.CLIENT",
+            "links": [],
+            "name": "tool.lookup",
+            "parent_id": "0x0000000000000001",
+            "resource": {
+              "attributes": {
+                "service.name": "synthetic-agent"
+              },
+              "schema_url": ""
+            },
+            "start_time": "2023-11-14T22:13:20.000500Z",
+            "status": {
+              "description": "synthetic timeout",
+              "status_code": "ERROR"
+            }
+          }
+        ],
+        "schema_version": 2
+      },
+      "checks": {}
+    },
+    {
+      "id": "trace-28",
+      "category": "wire_encoding_confusion",
+      "expected_status": "invalid",
+      "input": {
+        "adapter_profile": "otel-python-otlp-protobuf-json-1.27.0-v1",
+        "recording": {
+          "resourceSpans": [
+            {
+              "resource": {
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "synthetic-agent"
+                    }
+                  }
+                ]
+              },
+              "scopeSpans": [
+                {
+                  "scope": {
+                    "name": "playbook.synthetic",
+                    "version": "1.0.0"
+                  },
+                  "spans": [
+                    {
+                      "attributes": [
+                        {
+                          "key": "agent.step",
+                          "value": {
+                            "intValue": "0"
+                          }
+                        },
+                        {
+                          "key": "success",
+                          "value": {
+                            "boolValue": true
+                          }
+                        }
+                      ],
+                      "endTimeUnixNano": "1700000000002000000",
+                      "flags": 256,
+                      "kind": "SPAN_KIND_INTERNAL",
+                      "name": "agent.run",
+                      "spanId": "AAAAAAAAAAE=",
+                      "startTimeUnixNano": "1700000000000000000",
+                      "status": {
+                        "code": "STATUS_CODE_OK"
+                      },
+                      "traceId": "1234567890abcdef1234567890abcdef"
+                    },
+                    {
+                      "attributes": [
+                        {
+                          "key": "tool.name",
+                          "value": {
+                            "stringValue": "lookup"
+                          }
+                        },
+                        {
+                          "key": "tags",
+                          "value": {
+                            "arrayValue": {
+                              "values": [
+                                {
+                                  "stringValue": "offline"
+                                },
+                                {
+                                  "stringValue": "synthetic"
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      ],
+                      "endTimeUnixNano": "1700000000001000000",
+                      "flags": 256,
+                      "kind": "SPAN_KIND_CLIENT",
+                      "name": "tool.lookup",
+                      "parentSpanId": "AAAAAAAAAAE=",
+                      "spanId": "AAAAAAAAAAI=",
+                      "startTimeUnixNano": "1700000000000500000",
+                      "status": {
+                        "code": "STATUS_CODE_ERROR",
+                        "message": "synthetic timeout"
+                      },
+                      "traceId": "EjRWeJCrze8SNFZ4kKvN7w=="
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "schema_version": 2
+      },
+      "checks": {}
+    },
+    {
+      "id": "trace-29",
+      "category": "string_boolean_attribute",
+      "expected_status": "invalid",
+      "input": {
+        "schema_version": 2,
+        "target": "canonical-v2",
+        "events": [
+          {
+            "id": "root",
+            "parent_id": null,
+            "name": "agent.run",
+            "timestamp_ns": 100,
+            "attributes": {
+              "service.name": "synthetic-agent",
+              "success": "true",
+              "tags": [
+                "offline"
+              ]
+            },
+            "provenance": {
+              "source_profile": "synthetic-v2",
+              "record_id": "record-1"
+            }
+          },
+          {
+            "id": "tool",
+            "parent_id": "root",
+            "name": "tool.call",
+            "timestamp_ns": 150,
+            "attributes": {
+              "tool.name": "lookup_fixture",
+              "duration_ms": 1.5,
+              "agent.step": 1
+            },
+            "provenance": {
+              "source_profile": "synthetic-v2",
+              "record_id": "record-2"
+            }
+          }
+        ]
+      },
+      "checks": {}
+    },
+    {
+      "id": "trace-30",
+      "category": "empty_export",
+      "expected_status": "invalid",
+      "input": {
+        "adapter_profile": "otel-python-otlp-protobuf-json-1.27.0-v1",
+        "recording": {
+          "resourceSpans": [
+            {
+              "resource": {
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "synthetic-agent"
+                    }
+                  }
+                ]
+              },
+              "scopeSpans": [
+                {
+                  "scope": {
+                    "name": "playbook.synthetic",
+                    "version": "1.0.0"
+                  },
+                  "spans": []
+                }
+              ]
+            }
+          ]
+        },
+        "schema_version": 2
+      },
+      "checks": {}
+    }
+  ]
+}

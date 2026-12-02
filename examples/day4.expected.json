@@ -1,0 +1,605 @@
+{
+  "accept_all_baseline": {
+    "cases": 30,
+    "correct_status": 10,
+    "limitation": "does not inspect graph, types or conversion loss"
+  },
+  "by_category": {
+    "boolean_integer_attribute": {
+      "cases": 1,
+      "matched": 1
+    },
+    "boolean_timestamp": {
+      "cases": 1,
+      "matched": 1
+    },
+    "canonical_control": {
+      "cases": 1,
+      "matched": 1
+    },
+    "child_before_parent": {
+      "cases": 1,
+      "matched": 1
+    },
+    "cycle": {
+      "cases": 1,
+      "matched": 1
+    },
+    "duplicate_span": {
+      "cases": 1,
+      "matched": 1
+    },
+    "empty_array_preserved": {
+      "cases": 1,
+      "matched": 1
+    },
+    "empty_attributes": {
+      "cases": 1,
+      "matched": 1
+    },
+    "empty_export": {
+      "cases": 1,
+      "matched": 1
+    },
+    "equal_parent_timestamp": {
+      "cases": 1,
+      "matched": 1
+    },
+    "legacy_projection_loss": {
+      "cases": 1,
+      "matched": 1
+    },
+    "missing_parent": {
+      "cases": 1,
+      "matched": 1
+    },
+    "recorded_console": {
+      "cases": 1,
+      "matched": 1
+    },
+    "recorded_otlp": {
+      "cases": 1,
+      "matched": 1
+    },
+    "reordered_valid_graph": {
+      "cases": 1,
+      "matched": 1
+    },
+    "sensitive_supported_attribute": {
+      "cases": 1,
+      "matched": 1
+    },
+    "string_boolean_attribute": {
+      "cases": 1,
+      "matched": 1
+    },
+    "typed_boolean_false": {
+      "cases": 1,
+      "matched": 1
+    },
+    "typed_integer_zero": {
+      "cases": 1,
+      "matched": 1
+    },
+    "unknown_attribute": {
+      "cases": 3,
+      "matched": 3
+    },
+    "unknown_event_field": {
+      "cases": 2,
+      "matched": 2
+    },
+    "unknown_export_context": {
+      "cases": 1,
+      "matched": 1
+    },
+    "unsupported_export_events": {
+      "cases": 1,
+      "matched": 1
+    },
+    "unsupported_export_links": {
+      "cases": 1,
+      "matched": 1
+    },
+    "upstream_dropped_attributes": {
+      "cases": 1,
+      "matched": 1
+    },
+    "wire_encoding_confusion": {
+      "cases": 1,
+      "matched": 1
+    },
+    "zero_console_identity": {
+      "cases": 1,
+      "matched": 1
+    }
+  },
+  "cases": 30,
+  "corpus_sha256": "c19da863185123c162e6897ba0c9af06264e227db61b7b65deacd583953f740a",
+  "expected_status_counts": {
+    "fail": 10,
+    "invalid": 10,
+    "pass": 10
+  },
+  "false_accepts": 0,
+  "false_rejects": 0,
+  "field_loss": {
+    "by_reason": {
+      "source_already_dropped": 1,
+      "target_has_no_field": 6,
+      "unsupported_attribute": 3,
+      "unsupported_content": 2,
+      "unsupported_field": 3
+    },
+    "conversion_reports": 20,
+    "count_semantics": "one loss receipt may represent multiple dropped events/attributes; counts are not bytes",
+    "loss_records": 15,
+    "reports": [
+      {
+        "events": 2,
+        "id": "trace-01",
+        "loss_count": 0,
+        "passed": true
+      },
+      {
+        "events": 2,
+        "id": "trace-02",
+        "loss_count": 0,
+        "passed": true
+      },
+      {
+        "events": 2,
+        "id": "trace-03",
+        "loss_count": 0,
+        "passed": true
+      },
+      {
+        "events": 2,
+        "id": "trace-04",
+        "loss_count": 0,
+        "passed": true
+      },
+      {
+        "events": 2,
+        "id": "trace-05",
+        "loss_count": 0,
+        "passed": true
+      },
+      {
+        "events": 2,
+        "id": "trace-06",
+        "loss_count": 0,
+        "passed": true
+      },
+      {
+        "events": 2,
+        "id": "trace-07",
+        "loss_count": 0,
+        "passed": true
+      },
+      {
+        "events": 2,
+        "id": "trace-08",
+        "loss_count": 0,
+        "passed": true
+      },
+      {
+        "events": 2,
+        "id": "trace-09",
+        "loss_count": 0,
+        "passed": true
+      },
+      {
+        "events": 2,
+        "id": "trace-10",
+        "loss_count": 0,
+        "passed": true
+      },
+      {
+        "events": 2,
+        "id": "trace-11",
+        "loss_count": 1,
+        "passed": false
+      },
+      {
+        "events": 2,
+        "id": "trace-12",
+        "loss_count": 1,
+        "passed": false
+      },
+      {
+        "events": 2,
+        "id": "trace-13",
+        "loss_count": 1,
+        "passed": false
+      },
+      {
+        "events": 2,
+        "id": "trace-14",
+        "loss_count": 6,
+        "passed": false
+      },
+      {
+        "events": 2,
+        "id": "trace-15",
+        "loss_count": 1,
+        "passed": false
+      },
+      {
+        "events": 2,
+        "id": "trace-16",
+        "loss_count": 1,
+        "passed": false
+      },
+      {
+        "events": 2,
+        "id": "trace-17",
+        "loss_count": 1,
+        "passed": false
+      },
+      {
+        "events": 2,
+        "id": "trace-18",
+        "loss_count": 1,
+        "passed": false
+      },
+      {
+        "events": 2,
+        "id": "trace-19",
+        "loss_count": 1,
+        "passed": false
+      },
+      {
+        "events": 2,
+        "id": "trace-20",
+        "loss_count": 1,
+        "passed": false
+      }
+    ]
+  },
+  "fixture_provenance": "original-labelled-synthetic",
+  "live_provider_requests": 0,
+  "matched_cases": 30,
+  "mismatched_cases": 0,
+  "observed_status_counts": {
+    "fail": 10,
+    "invalid": 10,
+    "pass": 10
+  },
+  "passed": true,
+  "profile": "day4-labelled-corpus-v1",
+  "results": [
+    {
+      "category": "canonical_control",
+      "checks_passed": true,
+      "error_category": null,
+      "expected_status": "pass",
+      "id": "trace-01",
+      "input_sha256": "78764d28ae039ad33a4d20f8d81a6bc539689045dfd41d6926a09ad8a21177c9",
+      "matched": true,
+      "observed_status": "pass",
+      "report_checks": 1
+    },
+    {
+      "category": "reordered_valid_graph",
+      "checks_passed": true,
+      "error_category": null,
+      "expected_status": "pass",
+      "id": "trace-02",
+      "input_sha256": "68230c4c9be9aab9cfcb358cc31db6f6186fc957d03d1863941371fbe7d97f2f",
+      "matched": true,
+      "observed_status": "pass",
+      "report_checks": 1
+    },
+    {
+      "category": "recorded_console",
+      "checks_passed": true,
+      "error_category": null,
+      "expected_status": "pass",
+      "id": "trace-03",
+      "input_sha256": "cea6ffa1172a656207b17bf66a721023917da90954825a55e508356ed829314e",
+      "matched": true,
+      "observed_status": "pass",
+      "report_checks": 1
+    },
+    {
+      "category": "recorded_otlp",
+      "checks_passed": true,
+      "error_category": null,
+      "expected_status": "pass",
+      "id": "trace-04",
+      "input_sha256": "3ce6f9bd8d9fa61e178024b8f2e0d502f4d79c00506c5ff31a3bc7960425438a",
+      "matched": true,
+      "observed_status": "pass",
+      "report_checks": 1
+    },
+    {
+      "category": "typed_integer_zero",
+      "checks_passed": true,
+      "error_category": null,
+      "expected_status": "pass",
+      "id": "trace-05",
+      "input_sha256": "67a228b11de543e49eac3dce2d8ccf5c77e5e8c6cd923c2cafeaac70bd277f5a",
+      "matched": true,
+      "observed_status": "pass",
+      "report_checks": 0
+    },
+    {
+      "category": "typed_boolean_false",
+      "checks_passed": true,
+      "error_category": null,
+      "expected_status": "pass",
+      "id": "trace-06",
+      "input_sha256": "c0b12d1e35f1fb0c683ec02acb8f2c96a4f7836f6add03af9e24ba30f19f21c3",
+      "matched": true,
+      "observed_status": "pass",
+      "report_checks": 0
+    },
+    {
+      "category": "empty_array_preserved",
+      "checks_passed": true,
+      "error_category": null,
+      "expected_status": "pass",
+      "id": "trace-07",
+      "input_sha256": "839bfa8b9862983b6f3af6001e59c1bddddf81ce085a2be1e5ed5ff23e833b89",
+      "matched": true,
+      "observed_status": "pass",
+      "report_checks": 0
+    },
+    {
+      "category": "sensitive_supported_attribute",
+      "checks_passed": true,
+      "error_category": null,
+      "expected_status": "pass",
+      "id": "trace-08",
+      "input_sha256": "a0c4f82acc440f13795d4b483b855fa2de8267938f5a0e2441c2e03a563f9c64",
+      "matched": true,
+      "observed_status": "pass",
+      "report_checks": 0
+    },
+    {
+      "category": "empty_attributes",
+      "checks_passed": true,
+      "error_category": null,
+      "expected_status": "pass",
+      "id": "trace-09",
+      "input_sha256": "3e2740152af01985bfd2e5f0a046642a45a77baeeea81787a0fcda3a971f2e74",
+      "matched": true,
+      "observed_status": "pass",
+      "report_checks": 0
+    },
+    {
+      "category": "equal_parent_timestamp",
+      "checks_passed": true,
+      "error_category": null,
+      "expected_status": "pass",
+      "id": "trace-10",
+      "input_sha256": "719c9979f47d1491a4070cf651c241c2348d9da870991bc07c0b5b1b2a957872",
+      "matched": true,
+      "observed_status": "pass",
+      "report_checks": 0
+    },
+    {
+      "category": "unknown_attribute",
+      "checks_passed": true,
+      "error_category": null,
+      "expected_status": "fail",
+      "id": "trace-11",
+      "input_sha256": "29b05ff46128e03d866856a0b958900138b5ff491967311122990b7a94e52d92",
+      "matched": true,
+      "observed_status": "fail",
+      "report_checks": 1
+    },
+    {
+      "category": "unknown_attribute",
+      "checks_passed": true,
+      "error_category": null,
+      "expected_status": "fail",
+      "id": "trace-12",
+      "input_sha256": "bb65cfdc1714577921b2c401f9b1b7e4b7879910643f5cf819aa04518e7f8013",
+      "matched": true,
+      "observed_status": "fail",
+      "report_checks": 1
+    },
+    {
+      "category": "unknown_attribute",
+      "checks_passed": true,
+      "error_category": null,
+      "expected_status": "fail",
+      "id": "trace-13",
+      "input_sha256": "39112fc18519e816a84972c37594f9e229716150cced45c02071a62f7f84567e",
+      "matched": true,
+      "observed_status": "fail",
+      "report_checks": 1
+    },
+    {
+      "category": "legacy_projection_loss",
+      "checks_passed": true,
+      "error_category": null,
+      "expected_status": "fail",
+      "id": "trace-14",
+      "input_sha256": "1be832e7776eab56fe5b63c02a1a166636fdb527066d9cfeb75f17f40cccbc97",
+      "matched": true,
+      "observed_status": "fail",
+      "report_checks": 1
+    },
+    {
+      "category": "unknown_event_field",
+      "checks_passed": true,
+      "error_category": null,
+      "expected_status": "fail",
+      "id": "trace-15",
+      "input_sha256": "1f1ff9e0b7b292678a32acbf85a9f94b97fe07eda68dcd9789aba60e39f6082e",
+      "matched": true,
+      "observed_status": "fail",
+      "report_checks": 1
+    },
+    {
+      "category": "unknown_event_field",
+      "checks_passed": true,
+      "error_category": null,
+      "expected_status": "fail",
+      "id": "trace-16",
+      "input_sha256": "a99732fee026b79da7524bbd91a07a9e8725e19b037b337ae23a3e96b436daea",
+      "matched": true,
+      "observed_status": "fail",
+      "report_checks": 1
+    },
+    {
+      "category": "unknown_export_context",
+      "checks_passed": true,
+      "error_category": null,
+      "expected_status": "fail",
+      "id": "trace-17",
+      "input_sha256": "a0995bf22ee49a784a0215474c31d43e5cd81c5aa0934831ee40cd9f9de263d8",
+      "matched": true,
+      "observed_status": "fail",
+      "report_checks": 1
+    },
+    {
+      "category": "unsupported_export_events",
+      "checks_passed": true,
+      "error_category": null,
+      "expected_status": "fail",
+      "id": "trace-18",
+      "input_sha256": "7ded5d9e4e6f0f4ea6fcae78d72be725d0c09f56cd42d6638c4e1e41a689084e",
+      "matched": true,
+      "observed_status": "fail",
+      "report_checks": 1
+    },
+    {
+      "category": "upstream_dropped_attributes",
+      "checks_passed": true,
+      "error_category": null,
+      "expected_status": "fail",
+      "id": "trace-19",
+      "input_sha256": "5a726179601c4791d456ba3cf90c37366bfa6feccbb50d937d829b294f9feb9b",
+      "matched": true,
+      "observed_status": "fail",
+      "report_checks": 1
+    },
+    {
+      "category": "unsupported_export_links",
+      "checks_passed": true,
+      "error_category": null,
+      "expected_status": "fail",
+      "id": "trace-20",
+      "input_sha256": "3bfdae4e45d9b569db5bc331a69b342fb7833cfaa39da732b782039bf76359d9",
+      "matched": true,
+      "observed_status": "fail",
+      "report_checks": 1
+    },
+    {
+      "category": "missing_parent",
+      "checks_passed": true,
+      "error_category": "graph_invalid",
+      "expected_status": "invalid",
+      "id": "trace-21",
+      "input_sha256": "eb1cb0c11d91c68914aab1520ccd7f27800c09b441434160b5954afeb63ea4ac",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "cycle",
+      "checks_passed": true,
+      "error_category": "graph_invalid",
+      "expected_status": "invalid",
+      "id": "trace-22",
+      "input_sha256": "c35179e0aec02f3e3be90104df7d855992f08513fec8f0290affcb75900e3f90",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "child_before_parent",
+      "checks_passed": true,
+      "error_category": "graph_invalid",
+      "expected_status": "invalid",
+      "id": "trace-23",
+      "input_sha256": "28abf9a218386ee3135ec05c8b69d553837f435e7b1d8e49eb0e9fa08d6d483f",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "boolean_integer_attribute",
+      "checks_passed": true,
+      "error_category": "schema_invalid",
+      "expected_status": "invalid",
+      "id": "trace-24",
+      "input_sha256": "028d62dae431e2e808131c6aef85f157b9f72cf08de3d0453df1847048f8a291",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "boolean_timestamp",
+      "checks_passed": true,
+      "error_category": "schema_invalid",
+      "expected_status": "invalid",
+      "id": "trace-25",
+      "input_sha256": "7a7301f379a98cdbe41074b7684930636d105b941317772ebf1c9e84e22632e0",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "duplicate_span",
+      "checks_passed": true,
+      "error_category": "duplicate_identity",
+      "expected_status": "invalid",
+      "id": "trace-26",
+      "input_sha256": "4dd5a454bab31d6cf7e33155443afa9f730c33996f7a828085fb3d0746192f51",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "zero_console_identity",
+      "checks_passed": true,
+      "error_category": "schema_invalid",
+      "expected_status": "invalid",
+      "id": "trace-27",
+      "input_sha256": "6318829dd38b3f11c5f86963eaa5df0248e0f170c95efa1c4d75d6fc03a725d2",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "wire_encoding_confusion",
+      "checks_passed": true,
+      "error_category": "schema_invalid",
+      "expected_status": "invalid",
+      "id": "trace-28",
+      "input_sha256": "eef63e1625e7907a37ce74c449b4355d1e20b21369ce8ac4d90e5124f2a0bb15",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "string_boolean_attribute",
+      "checks_passed": true,
+      "error_category": "schema_invalid",
+      "expected_status": "invalid",
+      "id": "trace-29",
+      "input_sha256": "8b38cb565dc2c4d3be123ac8117521348dc68c63d6068a6259002002cbeed420",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "empty_export",
+      "checks_passed": true,
+      "error_category": "schema_invalid",
+      "expected_status": "invalid",
+      "id": "trace-30",
+      "input_sha256": "300fe0becb730c38cd88bb8c3385e0cf5957b5558b852b6fab7ed09e7b9a3d35",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    }
+  ],
+  "sensitive_content_policy": "aggregate omits converted payloads; individual validators preserve supported names and attributes and are not redactors",
+  "status_accuracy": 1.0
+}

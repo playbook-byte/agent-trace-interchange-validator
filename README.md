@@ -118,7 +118,7 @@ The original two interchange profiles are local metadata contracts. Day 3 adds r
 | Day 4 | Thirty original traces with ordering, attributes, missing parents, cycles, unknown fields and sensitive content. Record actual field loss and latency. |
 | Day 5 | Cross-profile conversion/validation walkthrough, pinned compatibility matrix, benchmark results and clean-install release candidate. |
 
-Days 1–3 are implemented within the pinned profiles documented below. Days 4–5 remain planned. Keep measured compatibility, security and performance tied to the exact code and fixtures used.
+Days 1–4 are implemented within the pinned profiles documented below. Day 5 release work remains planned. Keep measured compatibility, security and performance tied to the exact code and fixtures used.
 
 ## Contributing and security
 
@@ -182,3 +182,9 @@ and cross-clock timestamp reconciliation remain unsupported.
 ## Day 3 — actual recorded SDK exports
 
 Two pinned OpenTelemetry SDK 1.27.0 exporter recordings now normalize through the CLI. Run `agent-trace-interchange-validator --input examples/day3-console.json` or `examples/day3-otlp.json`. Read [encoding distinctions, provenance and field-loss limits](docs/adapter-profiles.md); protobuf JSON is not OTLP/HTTP JSON.
+
+## Day 4 — labelled corpus and measured results
+
+Run `agent-trace-interchange-validator --input examples/day4.json` for the deterministic corpus report. 30 labelled suite cases matched their status and report checks in the observed run. Read [method, baseline, denominators and limitations](docs/day4-benchmarks.md), [sanitized corpus](examples/day4.json), [deterministic expected report](examples/day4.expected.json) and [measured local results](benchmarks/day4-results.json).
+
+`PYTHONPATH=src python tools/run_benchmark.py --timing` reproduces descriptive per-case latency. A corpus pass includes correctly rejected negative/invalid cases; it does not mean every underlying operation succeeded. Inputs are original synthetic fixtures. No live-provider probes or production-performance claims are included.
