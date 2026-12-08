@@ -1,0 +1,72 @@
+{
+  "converted": [
+    {
+      "operation": "agent.run",
+      "parent_span_id": null,
+      "span_id": "root"
+    },
+    {
+      "operation": "tool.call",
+      "parent_span_id": "root",
+      "span_id": "tool"
+    }
+  ],
+  "events": 2,
+  "loss_count": 6,
+  "losses": [
+    {
+      "event_index": 0,
+      "field": "timestamp_ns",
+      "reason": "target_has_no_field"
+    },
+    {
+      "event_index": 0,
+      "field": "provenance",
+      "reason": "target_has_no_field"
+    },
+    {
+      "event_index": 0,
+      "field": "attributes",
+      "reason": "target_has_no_field"
+    },
+    {
+      "event_index": 1,
+      "field": "timestamp_ns",
+      "reason": "target_has_no_field"
+    },
+    {
+      "event_index": 1,
+      "field": "provenance",
+      "reason": "target_has_no_field"
+    },
+    {
+      "event_index": 1,
+      "field": "attributes",
+      "reason": "target_has_no_field"
+    }
+  ],
+  "official_export_adapters": 0,
+  "passed": false,
+  "profile": "canonical-trace-interchange-v2",
+  "round_trip_equal": false,
+  "supported_attributes": {
+    "agent.step": "integer",
+    "duration_ms": "number",
+    "gen_ai.operation.name": "string",
+    "gen_ai.request.model": "string",
+    "service.name": "string",
+    "success": "boolean",
+    "tags": "string_array",
+    "token_count": "integer",
+    "tool.name": "string"
+  },
+  "supported_fields": {
+    "attributes": "registered typed attributes",
+    "id": "nonempty identifier",
+    "name": "nonempty operation name",
+    "parent_id": "identifier or null",
+    "provenance": "source profile and record ID",
+    "timestamp_ns": "nonnegative integer nanoseconds"
+  },
+  "target": "legacy-spans-v1"
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": 2,
+  "target": "canonical-v2",
+  "events": [
+    {
+      "id": "root",
+      "parent_id": null,
+      "name": "agent.run",
+      "timestamp_ns": 100,
+      "attributes": {
+        "service.name": "synthetic-agent",
+        "success": true,
+        "tags": [
+          "offline"
+        ]
+      },
+      "provenance": {
+        "source_profile": "synthetic-v2",
+        "record_id": "record-1"
+      }
+    },
+    {
+      "id": "tool",
+      "parent_id": "root",
+      "name": "tool.call",
+      "timestamp_ns": 150,
+      "attributes": {
+        "tool.name": "lookup_fixture",
+        "duration_ms": 1.5,
+        "agent.step": 1
+      },
+      "provenance": {
+        "source_profile": "synthetic-v2",
+        "record_id": "record-2"
+      }
+    }
+  ]
+}

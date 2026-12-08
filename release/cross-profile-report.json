@@ -1,0 +1,57 @@
+{
+  "common_field_checks": 22,
+  "passed": true,
+  "profile": "recorded-sdk-common-field-comparison-v1",
+  "records": 2,
+  "results": [
+    {
+      "common_fields": {
+        "attributes": true,
+        "end_ns": true,
+        "id": true,
+        "kind": true,
+        "name": true,
+        "parent_id": true,
+        "resource": true,
+        "start_ns": true,
+        "status": true,
+        "status_message": true,
+        "trace_id": true
+      },
+      "noncommon_metadata_differences": [
+        "scope",
+        "flags",
+        "trace_state"
+      ],
+      "passed": true,
+      "record_index": 0
+    },
+    {
+      "common_fields": {
+        "attributes": true,
+        "end_ns": true,
+        "id": true,
+        "kind": true,
+        "name": true,
+        "parent_id": true,
+        "resource": true,
+        "start_ns": true,
+        "status": true,
+        "status_message": true,
+        "trace_id": true
+      },
+      "noncommon_metadata_differences": [
+        "scope",
+        "flags",
+        "trace_state"
+      ],
+      "passed": true,
+      "record_index": 1
+    }
+  ],
+  "scope": "common typed span fields only; no full-source lossless round trip or upstream certification",
+  "sources": [
+    "otel-python-console-1.27.0-v1",
+    "otel-python-otlp-protobuf-json-1.27.0-v1"
+  ]
+}
