@@ -89,6 +89,16 @@
       "sha256": "9a096b137968adc40d129850419e783282e3b7eed20c982710327923057183b2"
     },
     {
+      "bytes": 2058,
+      "path": "examples/day6.expected.json",
+      "sha256": "74a6f31bbaf17748b1e08ff44db6327a13af4f3720e46629087465b7a0e69cff"
+    },
+    {
+      "bytes": 2640,
+      "path": "examples/day6.json",
+      "sha256": "ddd0a3a96992ba7e730c8d3e394ee2de29d181cbbf3dcb6b0255db9c3d74d1cb"
+    },
+    {
       "bytes": 140,
       "path": "examples/expected.json",
       "sha256": "db0b45835cc853fdb37e096c2e3ce0ec54f8c4e2e3d8e2a90d1b2662e06f5c7b"
@@ -114,6 +124,6 @@
     "status": "not-run"
   },
   "manifest_version": 1,
-  "release_version": "0.5.0rc1",
+  "release_version": "0.5.0rc2",
   "source_provenance": "shipped examples are authored synthetic fixtures or locally captured synthetic SDK exports"
 }

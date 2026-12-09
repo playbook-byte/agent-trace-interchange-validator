@@ -118,7 +118,7 @@ The original two interchange profiles are local metadata contracts. Day 3 adds r
 | Day 4 | Thirty original traces with ordering, attributes, missing parents, cycles, unknown fields and sensitive content. Record actual field loss and latency. |
 | Day 5 | Cross-profile conversion/validation walkthrough, pinned compatibility matrix, benchmark results and clean-install release candidate. |
 
-Days 1–5 are implemented within the pinned offline profiles documented below. Version 0.5.0rc1 is a release candidate; read the acceptance walkthrough and known limits. Keep measured compatibility, security and performance tied to the exact code and fixtures used.
+Days 1–5 are implemented within the pinned offline profiles documented below. Version 0.5.0rc2 is a release candidate; read the acceptance walkthrough and known limits. Keep measured compatibility, security and performance tied to the exact code and fixtures used.
 
 ## Contributing and security
 
@@ -189,6 +189,10 @@ Run `agent-trace-interchange-validator --input examples/day4.json` for the deter
 
 `PYTHONPATH=src python tools/run_benchmark.py --timing` reproduces descriptive per-case latency. A corpus pass includes correctly rejected negative/invalid cases; it does not mean every underlying operation succeeded. Inputs are original synthetic fixtures. No live-provider probes or production-performance claims are included.
 
-## Day 5 — 0.5.0rc1 release candidate
+## Day 5 — original release-candidate walkthrough
 
 Follow the [clean-clone, install, negative/recovery and packaging walkthrough](docs/release-candidate.md). The [fixture manifest](release/fixture-manifest.json), [profile matrix](release/profile-matrix.json) and [provenance record](release/provenance.json) define this candidate. `python tools/release_manifest.py` checks inventory; `python tools/check_release.py` builds and exercises both source-wheel and sdist-wheel installs. Private vulnerability reporting is configured in [SECURITY.md](SECURITY.md).
+
+## Day 6 — 0.5.0rc2 maintenance candidate
+
+Bounded OTLP/HTTP JSON wire profile. Read the [profile contract, examples, failure semantics and limits](docs/day6-maintenance.md). This is a compatible maintenance milestone after the completed five-day offline scope. Existing `v0.5.0rc1` tags remain immutable. Run the full regression suite and `python tools/check_release.py` to verify fresh source-wheel and sdist-wheel installs, including Day 6 behavior.

@@ -1,5 +1,5 @@
 {
-  "release_version": "0.5.0rc1",
+  "release_version": "0.5.0rc2",
   "package": "agent_trace_interchange",
   "console_script": "agent-trace-interchange-validator",
   "python": {
@@ -35,13 +35,24 @@
     {
       "selector": "day4-labelled-corpus-v1",
       "schema_version": 4
+    },
+    {
+      "selector": "otlp-http-json-2026-12-09-v1",
+      "scope": "Bounded OTLP/HTTP JSON wire profile",
+      "details": "docs/day6-maintenance.md"
     }
   ],
-  "limits": "Only the documented canonical and recorded SDK subsets are supported. Closed graphs and one-clock ordering are assumed; open sampled traces and cross-clock correction are unsupported. Supported names and attributes may contain private content; unknown-field masking does not anonymize converted trace output.",
+  "limits": "Only the documented canonical and recorded SDK subsets are supported. Closed graphs and one-clock ordering are assumed; open sampled traces and cross-clock correction are unsupported. Supported names and attributes may contain private content; unknown-field masking does not anonymize converted trace output. The explicitly selected authored OTLP/HTTP JSON subset adds hex IDs/numeric enums; it is not another captured SDK exporter.",
   "network_runtime": "none for default offline workflows",
   "optional_live_probe": {
     "status": "not-run",
     "required": "selected credentials and an explicit budget"
   },
-  "signature_verification": "not-applicable"
+  "signature_verification": "not-applicable",
+  "day6_maintenance": {
+    "selector": "otlp-http-json-2026-12-09-v1",
+    "scope": "Bounded OTLP/HTTP JSON wire profile",
+    "contract": "docs/day6-maintenance.md",
+    "live_acceptance": "not-run"
+  }
 }

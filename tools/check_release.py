@@ -17,7 +17,7 @@ from pathlib import Path
 from release_manifest import validate
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.5.0rc1"
+VERSION = "0.5.0rc2"
 
 
 def run(command, cwd, expected=0):
@@ -93,6 +93,15 @@ def walkthrough(command, work, fixtures):
         ):
             raise ValueError("installed cross-profile comparison drift")
         records.append({"fixture": "cross-profile-comparison", "exit": 0, "matched_expected": True})
+    for source in sorted(fixtures.glob("day6*.json")):
+        if source.name.endswith(".expected.json"):
+            continue
+        expected_code = 1 if "negative" in source.stem else 0
+        result = run([command, "--input", source], work, expected_code)
+        expected = json.loads(source.with_name(source.stem + ".expected.json").read_text())
+        if json.loads(result.stdout) != expected:
+            raise ValueError("Day 6 installed output drift")
+        records.append({"fixture": source.stem, "exit": expected_code, "matched_expected": True})
     duplicate = work / "duplicate.json"
     duplicate.write_text('{"duplicate":1,"duplicate":2}')
     output = work / "preserve.json"

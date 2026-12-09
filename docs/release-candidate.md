@@ -1,13 +1,13 @@
-# 0.5.0rc1 release candidate
+# 0.5.0rc2 release candidate
 
-This candidate completes the bounded five-day offline scope. It is a prerelease of the documented profiles, not certification of production readiness, full provider compatibility or general security coverage. The accepted Git tag is `v0.5.0rc1`; exact revision and CI receipts accompany the local handoff. No PyPI upload or paid/live provider probe is part of this release.
+This candidate extends the completed bounded five-day offline scope with Day 6 maintenance. It is a prerelease of the documented profiles, not certification of production readiness, full provider compatibility or general security coverage. The accepted Git tag is `v0.5.0rc2`; exact revision and CI receipts accompany the local handoff. No PyPI upload or paid/live provider probe is part of this release.
 
 ## Clean-clone walkthrough
 
 ```bash
 git clone https://github.com/playbook-byte/agent-trace-interchange-validator.git
 cd agent-trace-interchange-validator
-git checkout v0.5.0rc1
+git checkout v0.5.0rc2
 python3 -m venv .venv
 .venv/bin/python -m pip install .
 .venv/bin/agent-trace-interchange-validator --input examples/day5.json
@@ -36,3 +36,7 @@ See docs/adapter-profiles.md for complete field/encoding boundaries and docs/day
 ## Maintainer and disclosure
 
 Maintainer: [playbook-byte](https://github.com/playbook-byte). General questions and contribution proposals use this repository's issues. Vulnerability details use [private reporting](https://github.com/playbook-byte/agent-trace-interchange-validator/security/advisories/new), which is enabled for this candidate. Do not open a public issue containing sensitive reproduction data. Include the affected tag/commit and a minimal synthetic case. There is no promised response SLA.
+
+## Day 6 candidate changes
+
+The current candidate is 0.5.0rc2; v0.5.0rc1 is preserved. See [Day 6 scope and limits](day6-maintenance.md). The release checker runs new fixtures from both installed wheel paths; new negative fixtures retain their documented failure exits. Live probes and unsigned-integrity limits retain their original status.

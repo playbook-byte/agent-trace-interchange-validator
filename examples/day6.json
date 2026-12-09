@@ -1,0 +1,93 @@
+{
+  "adapter_profile": "otlp-http-json-2026-12-09-v1",
+  "recording": {
+    "resourceSpans": [
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "service.name",
+              "value": {
+                "stringValue": "synthetic-agent"
+              }
+            }
+          ]
+        },
+        "scopeSpans": [
+          {
+            "scope": {
+              "name": "playbook.synthetic",
+              "version": "1.0.0"
+            },
+            "spans": [
+              {
+                "attributes": [
+                  {
+                    "key": "agent.step",
+                    "value": {
+                      "intValue": "0"
+                    }
+                  },
+                  {
+                    "key": "success",
+                    "value": {
+                      "boolValue": true
+                    }
+                  }
+                ],
+                "endTimeUnixNano": "1700000000002000000",
+                "flags": 256,
+                "kind": 1,
+                "name": "agent.run",
+                "spanId": "0000000000000001",
+                "startTimeUnixNano": "1700000000000000000",
+                "status": {
+                  "code": 1
+                },
+                "traceId": "1234567890ABCDEF1234567890ABCDEF"
+              },
+              {
+                "attributes": [
+                  {
+                    "key": "tool.name",
+                    "value": {
+                      "stringValue": "lookup"
+                    }
+                  },
+                  {
+                    "key": "tags",
+                    "value": {
+                      "arrayValue": {
+                        "values": [
+                          {
+                            "stringValue": "offline"
+                          },
+                          {
+                            "stringValue": "synthetic"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ],
+                "endTimeUnixNano": "1700000000001000000",
+                "flags": 256,
+                "kind": 3,
+                "name": "tool.lookup",
+                "parentSpanId": "0000000000000001",
+                "spanId": "0000000000000002",
+                "startTimeUnixNano": "1700000000000500000",
+                "status": {
+                  "code": 2,
+                  "message": "synthetic timeout"
+                },
+                "traceId": "1234567890ABCDEF1234567890ABCDEF"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "schema_version": 2
+}

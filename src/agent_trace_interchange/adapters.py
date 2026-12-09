@@ -1,4 +1,4 @@
-"""Normalize two captured SDK 1.27.0 export formats with explicit loss receipts.
+"""Normalize captured SDK exports and an explicit offline wire subset.
 
 Protobuf MessageToDict encodes bytes as base64; this is deliberately NOT the
 OTLP/HTTP JSON transport profile, whose identifiers have different encoding.
@@ -11,7 +11,14 @@ import math
 import re
 from datetime import datetime, timezone
 
-PROFILES = {"otel-python-console-1.27.0-v1", "otel-python-otlp-protobuf-json-1.27.0-v1"}
+from .wire import PROFILE as WIRE_PROFILE
+from .wire import normalize_wire
+
+PROFILES = {
+    "otel-python-console-1.27.0-v1",
+    "otel-python-otlp-protobuf-json-1.27.0-v1",
+    WIRE_PROFILE,
+}
 KINDS = {"INTERNAL", "SERVER", "CLIENT", "PRODUCER", "CONSUMER"}
 
 
@@ -391,9 +398,16 @@ def evaluate_export(payload):
 
     bound(payload["recording"])
     losses = []
+    recording = payload["recording"]
+    wire = payload["adapter_profile"] == WIRE_PROFILE
+    if wire:
+        recording = normalize_wire(recording)
     records = (decode_console if "console" in payload["adapter_profile"] else decode_proto)(
-        payload["recording"], losses
+        recording, losses
     )
+    if wire:
+        for row in records:
+            row["provenance"]["source_profile"] = WIRE_PROFILE
     validate_spans(records)
     restored = json.loads(json.dumps(records, allow_nan=False, sort_keys=True))
     equal = restored == records
@@ -407,7 +421,11 @@ def evaluate_export(payload):
         "losses": losses,
         "converted": records,
         "official_export_adapters": 2,
-        "compatibility_claim": "local recorded SDK subsets; no upstream endorsement",
+        "compatibility_claim": (
+            "local authored OTLP/HTTP JSON subset; no transport/live acceptance"
+            if wire
+            else "local recorded SDK subsets; no upstream endorsement"
+        ),
         "console_timestamp_resolution_ns": 1000
         if "console" in payload["adapter_profile"]
         else None,
